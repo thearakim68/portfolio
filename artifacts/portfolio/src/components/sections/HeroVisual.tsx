@@ -125,7 +125,7 @@ function DesignFrame({ reduced }: { reduced: boolean }) {
 // ─────────────────────────────────────────────────────────────────────
 // Frame 2 — AI Researcher: ASEAN policy network
 // ─────────────────────────────────────────────────────────────────────
-const NODES = [
+const NODES: readonly {id:string; x:number; y:number; label:string; r:number; primary?:boolean; research?:boolean}[] = [
   { id: "pp", x: 200, y: 196, label: "PHNOM PENH", r: 10, primary: true },
   { id: "bk", x: 118, y: 152, label: "Bangkok",    r: 5.5 },
   { id: "hn", x: 258, y: 108, label: "Hanoi",      r: 5.5 },
