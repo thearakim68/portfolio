@@ -394,7 +394,7 @@
   .fieldNotes .navigator {
     background: #1e1e1d;
   }
-  .folioHead:is(.docked, .menuOpen) .navigator {
+  .fieldNotes .folioHead .navigator {
     position: fixed;
     top: calc(8px + env(safe-area-inset-top, 0px));
     left: clamp(9px, 2vw, 18px);
@@ -404,9 +404,7 @@
     padding: 6px 8px;
     transform: none;
   }
-  .folioHead.docked .bookMenu {
-    display: none;
-  }
+
   .folioHead.menuOpen .bookMenu {
     display: flex;
     position: absolute;
@@ -419,10 +417,8 @@
     width: 39px;
     height: 39px;
   }
-  .folioHead.menuOpen .bookMenu .rollGroup {
-    display: none;
-  }
-  .folioHead:is(.docked, .menuOpen) .navigator #contents {
+
+  .fieldNotes .folioHead .navigator #contents {
     position: static;
     inset: auto;
     transform: none;
@@ -442,22 +438,18 @@
   .folioHead.menuOpen .navigator #contents {
     margin-right: 44px;
   }
-  .folioHead:is(.docked, .menuOpen) .navigator #contents a {
+  .fieldNotes .folioHead .navigator #contents a {
     flex: 0 0 auto;
     padding: 12px clamp(12px, 2.2vw, 22px);
     font-size: 12px;
     scroll-snap-align: center;
     min-height: 40px;
   }
-  .folioHead:is(.docked, .menuOpen) .navigator .greeting {
+  .fieldNotes .folioHead .navigator .greeting {
     display: flex;
     height: 28px;
     margin-top: 6px;
     font-size: 13px;
-  }
-  .folioHead .byline,
-  .folioHead:not(.docked, .menuOpen) .navigator {
-    top: calc(18px + env(safe-area-inset-top, 0px));
   }
   .folioHead .byline {
     top: calc(28px + env(safe-area-inset-top, 0px));
@@ -631,19 +623,19 @@
 }
 /* Snap to whole destinations. Keep the arrow reachable by touch and keyboard. */
 @media (max-width: 585px) {
-  .folioHead:is(.docked, .menuOpen) .navigator {
+  .fieldNotes .folioHead .navigator {
     --slots: 5;
     --close: 0px;
   }
   .folioHead.menuOpen .navigator {
     --close: 44px;
   }
-  .folioHead:is(.docked, .menuOpen) .navigator #contents {
+  .fieldNotes .folioHead .navigator #contents {
     gap: 0;
     margin-right: calc(40px + var(--close));
     scroll-snap-type: x mandatory;
   }
-  .folioHead:is(.docked, .menuOpen) .navigator #contents a {
+  .fieldNotes .folioHead .navigator #contents a {
     padding: 10px 0;
     flex: 0 0 calc(100% / var(--slots));
     justify-content: center;
@@ -652,7 +644,7 @@
   .folioHead .navigator #contents a svg {
     display: none;
   }
-  .folioHead:is(.docked, .menuOpen) .moreSections {
+  .fieldNotes .folioHead .moreSections {
     display: grid;
     place-items: center;
     position: absolute;
@@ -669,7 +661,7 @@
   }
 }
 @media (max-width: 462px) {
-  .folioHead:is(.docked, .menuOpen) .navigator {
+  .fieldNotes .folioHead .navigator {
     --slots: 4;
   }
 }
@@ -805,15 +797,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .folioHead.docked .navigator {
-    animation: navArrive 0.28s var(--spring);
-  }
-  @keyframes navArrive {
-    from {
-      opacity: 0.6;
-      translate: 0 -5px;
-    }
-  }
   .casePicker,
   .photoBook > div {
     scroll-behavior: smooth;
@@ -863,4 +846,192 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   white-space: nowrap;
+}
+/* Keep the menu readable on both the paper and the dark work surfaces. */
+.folioHead .navigator,
+.folioHead .navigator #contents,
+.folioHead .navigator .greeting {
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease;
+}
+.fieldNotes .folioHead.onDark .navigator {
+  background: #f3f0e9;
+  border-color: #dedbd3;
+  color: #242422;
+  box-shadow: 0 6px 20px #0003;
+}
+.folioHead.onDark .navigator #contents {
+  background: #f3f0e9;
+}
+.folioHead.onDark .navigator #contents a,
+.folioHead.onDark .navigator :is(.bookMenu, .moreSections) {
+  color: #242422;
+  background: #f3f0e9;
+}
+.folioHead.onDark .navigator #contents a:is([aria-current], :hover),
+.folioHead.onDark .navigator :is(.bookMenu, .moreSections):hover {
+  background: #dcd9d0;
+  color: #191918;
+}
+.folioHead.onDark .navigator .greeting {
+  background: #242422;
+  color: #f6f4ee;
+}
+.folioHead.onDark .greeting .motionToggle {
+  border-color: #75756e;
+  color: inherit;
+}
+.folioHead.onDark .navigator #contents a:last-child svg {
+  color: #a43c11;
+}
+
+/* The bar stays laid out at its final width. Reveal it from the menu button
+   so a reversal can continue from the current frame without reflowing links. */
+@media (max-width: 900px) {
+  .fieldNotes .folioHead .navigator {
+    --inset: clamp(9px, 2vw, 18px);
+    --right: calc(var(--gutter) - var(--inset));
+    clip-path: inset(0 0 0 0 round 10px);
+    transition:
+      clip-path 0.52s var(--spring),
+      translate 0.42s var(--spring),
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .fieldNotes .folioHead:not(.docked, .menuOpen) .navigator {
+    translate: 0 10px;
+    clip-path: inset(
+      0 var(--right) calc(100% - 54px) calc(100% - var(--right) - 100px) round
+        10px
+    );
+    transition:
+      clip-path 0.42s 0.095s cubic-bezier(0.58, 0, 0.22, 1),
+      translate 0.4s 0.095s var(--spring),
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .fieldNotes .folioHead .navigator .bookMenu {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    top: 6px;
+    right: calc(5px + var(--right));
+    padding: 0;
+    gap: 7px;
+    width: 88px;
+    height: 40px;
+    z-index: 1;
+    transition:
+      opacity 0.2s 0.21s ease,
+      translate 0.28s 0.2s var(--spring),
+      visibility 0s 0.19s;
+  }
+  .fieldNotes .folioHead.menuOpen .navigator .bookMenu {
+    width: 39px;
+    right: 8px;
+    transition: none;
+  }
+  .fieldNotes .folioHead.menuOpen .bookMenu .rollGroup {
+    display: none;
+  }
+  .fieldNotes .folioHead.docked .bookMenu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    translate: 8px 0;
+    transition:
+      opacity 0.12s,
+      translate 0.18s,
+      visibility 0s 0.16s;
+  }
+  .fieldNotes .folioHead .navigator :is(#contents, .greeting, .moreSections) {
+    transition:
+      opacity 0.3s 0.055s ease,
+      translate 0.45s 0.05s var(--spring),
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .fieldNotes .folioHead .navigator .greeting {
+    transition-delay: 0.135s, 0.115s, 0s, 0s;
+  }
+  .fieldNotes
+    .folioHead:not(.docked, .menuOpen)
+    .navigator
+    :is(#contents, .greeting, .moreSections) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    translate: 0 -6px;
+    transition:
+      opacity 0.23s 0.08s ease,
+      translate 0.29s 0.08s ease,
+      visibility 0s 0.32s;
+  }
+  .fieldNotes .folioHead:not(.docked, .menuOpen) .greeting span {
+    animation-play-state: paused;
+  }
+  .fieldNotes .folioHead:not(.docked, .menuOpen) .byline {
+    transition:
+      opacity 0.26s 0.23s,
+      translate 0.36s 0.2s var(--spring),
+      visibility 0s 0.18s;
+  }
+  .fieldNotes .folioHead:is(.docked, .menuOpen) .byline {
+    transition:
+      opacity 0.14s,
+      translate 0.2s,
+      visibility 0s 0.17s;
+  }
+  .fieldNotes .folioHead.onDark .moreSections {
+    background: #dedbd3;
+    color: var(--carbon);
+  }
+}
+/* Switch the palette in one paint while the reveal motion stays independent. */
+.fieldNotes .folioHead .navigator,
+.fieldNotes
+  .folioHead
+  .navigator
+  :is(
+    #contents,
+    #contents a,
+    .greeting,
+    .moreSections,
+    .bookMenu,
+    .motionToggle
+  ) {
+  transition-property: opacity, translate, visibility !important;
+}
+.fieldNotes .folioHead .navigator {
+  transition-property: clip-path, translate !important;
+}
+.fieldNotes .folioHead .navigator .greeting {
+  transition-property:
+    opacity, translate, visibility, outline-offset !important;
+}
+.fieldNotes .folioHead .navigator #contents a:not([aria-current]):not(:hover) {
+  background: transparent;
+}
+.fieldNotes .folioHead.onDark .navigator #contents a {
+  color: #242422;
+}
+.fieldNotes .folioHead.onDark .navigator #contents a[aria-current] {
+  background: #dcd9d0;
+}
+body::after,
+.personalLetter::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")
+    repeat;
+  opacity: 0.065;
+}
+.personalLetter::after {
+  position: absolute;
+  opacity: 0.025;
 }

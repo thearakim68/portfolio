@@ -114,7 +114,7 @@ body:has(:target, .study, .folioHead.docked) .boot {
   white-space: pre;
 }
 .greeting span {
-  animation: marquee 68s 2.6s linear infinite;
+  animation: marquee 26s 4.7s linear infinite;
   padding-inline: 5px;
 }
 @keyframes marquee {
@@ -1003,5 +1003,11 @@ body:has(:target, .study, .folioHead.docked) .boot {
       transform: translateY(0);
       opacity: 1;
     }
+  }
+}
+
+@media (max-width: 900px) {
+  .greeting span {
+    animation-delay: 3s;
   }
 }

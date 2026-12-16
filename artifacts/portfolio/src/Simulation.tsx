@@ -332,7 +332,7 @@ export function Simulation({ id }: { id: number }) {
       <header>
         <Link href={backLink()}>
           <ArrowLeft />
-          All projects
+          All studies
         </Link>
         <Link href={studyLink(next.slug)}>
           Next study <ArrowRight />
@@ -381,7 +381,7 @@ export function Simulation({ id }: { id: number }) {
         </div>
       </article>
       <Link className="next" href={studyLink(next.slug)}>
-        <small>Next project</small>
+        <small>Next study</small>
         {next.title} <ArrowRight />
       </Link>
     </main>
