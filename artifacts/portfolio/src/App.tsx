@@ -1,141 +1,61 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import {
+  ChevronRight,
   ArrowUpRight,
   ArrowUp,
+  ArrowDown,
   Menu,
   X,
+  Plus,
   Copy,
   Check,
-  Plus,
-  BrainCircuit,
-  Camera,
-  MousePointerClick,
+  ArrowDownRight,
 } from "lucide-react";
-import { Opening, Process } from "./Opening";
+import { Cover } from "./Cover";
+import { Studio } from "./Studio";
+import {
+  Counter,
+  Key,
+  Link,
+  ReaderMap,
+  Roll,
+  Switch,
+  Ticker,
+  useEntrances,
+  useReduced,
+  useVisible,
+} from "./Motion";
+import { landPath } from "./land";
+import { Trial } from "./Opening";
 import { Simulation } from "./Simulation";
 import { scenarios } from "./scenarios";
-import { backLink } from "./paths";
+import { backLink, studyLink } from "./paths";
 import { Lab, Study } from "./Lab";
-import { landPath } from "./land";
 import { studies } from "./studies";
-
 const email = "thearakim68@gmail.com";
-const nav = [
-  ["approach", "How I work"],
-  ["about", "About me"],
-  ["projects", "Projects"],
-  ["experience", "My journey"],
-  ["community", "Community"],
-];
-const kst = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Asia/Seoul",
-});
-function LocalTime() {
-  const [now, set] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => set(new Date()), 15000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="clock">
-      <i /> South Korea{" "}
-      <time suppressHydrationWarning>{kst.format(now)} KST</time>
-    </div>
-  );
-}
-function Navigation() {
-  const [open, set] = useState(false);
-  const [current, active] = useState("top");
-  const [scrolled, lift] = useState(false);
-  useEffect(() => {
-    const spy = () => {
-      lift(window.scrollY > 24);
-      const at = [
-        "approach",
-        "about",
-        "projects",
-        "experience",
-        "recommendations",
-        "community",
-        "contact",
-      ].filter(
-        (id) =>
-          (document.getElementById(id)?.getBoundingClientRect().top ??
-            Infinity) <
-          window.innerHeight * 0.32,
-      );
-      active(at.at(-1) || "top");
-    };
-    spy();
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") set(false);
-    };
-    window.addEventListener("scroll", spy, { passive: true });
-    window.addEventListener("keydown", key);
-    return () => {
-      window.removeEventListener("scroll", spy);
-      window.removeEventListener("keydown", key);
-    };
-  }, []);
-  return (
-    <header className={"mast wrap" + (scrolled ? " scrolled" : "")}>
-      <a className="signature" href="#top">
-        Kim Theara<span>.</span>
-      </a>
-      <button
-        className="menu"
-        aria-expanded={open}
-        aria-controls="links"
-        onClick={() => set(!open)}
-      >
-        {open ? <X /> : <Menu />}Menu
-      </button>
-      <nav id="links" className={open ? "opened" : ""}>
-        {nav.map(([id, name]) => (
-          <a
-            key={id}
-            aria-current={current === id ? "location" : undefined}
-            href={"#" + id}
-            onClick={() => set(false)}
-          >
-            {name}
-          </a>
-        ))}
-      </nav>
-      <div className="mastContact">
-        <a className="talk" href="#contact" onClick={() => set(false)}>
-          Let’s talk <ArrowUpRight size={18} />
-        </a>
-      </div>
-    </header>
-  );
-}
-
 const jobs = [
   {
     country: "South Korea",
     role: "Computer vision & machine learning",
     company: "INTELLIZ Corp.",
     time: "Current role",
-    text: "I help factories find damaged parts before they ship. I work on both the software and the camera setup.",
+    text: "At INTELLIZ, I help build factory inspection systems. I set up cameras, use machine learning to spot defects and develop the software that shows the results. A useful alert should help someone see where to look and decide what to do next.",
     links: [],
   },
   {
     country: "Cambodia",
-    role: "Product design",
+    role: "Business banking design",
     company: "ABA Bank",
     time: "Previous role",
-    text: "I designed banking tools for businesses, including screens where people check and approve payments.",
+    text: "At ABA Bank, I designed internet banking, mobile banking and web pages for businesses. I worked on the steps people take to check and approve a payment. Before money leaves an account, the amount and the recipient need to be clear.",
     links: [["ABA Business", "https://www.ababank.com/aba-business/"]],
   },
   {
     country: "Japan",
-    role: "Design & web development",
+    role: "UX, UI & web development",
     company: "Kirirom Digital",
     time: "Two years in Japan",
-    text: "I built websites for Japanese companies, including the English site for Mirai Kikai, a robotics company.",
+    text: "At Kirirom Digital, I worked on UX and UI design, built websites and helped with day-to-day operations. One project was the English site for Mirai Kikai. I had to think about how someone seeing its robots for the first time would understand what they do.",
     links: [
       ["Mirai Kikai", "https://miraikikai.jp/en/"],
       [
@@ -145,165 +65,9 @@ const jobs = [
     ],
   },
 ];
-const stops = [
-  [452, 186],
-  [180, 497],
-  [564, 195],
-];
+
 const linkedIn =
   "https://www.linkedin.com/in/kimtheara-productdesign-ai-expert/";
-const facts: [number, string, string][] = [
-  [3, "", "countries I’ve worked in: Japan, Cambodia and South Korea"],
-  [600, "+", "students I’ve taught design and AI"],
-  [2, "", "fields I work across: product design and computer vision"],
-];
-// Counts up once when it scrolls into view. The server render shows the final number.
-function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const [value, set] = useState(to);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    set(0);
-    const watch = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      watch.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const done = Math.min(1, (now - start) / 1300);
-        set(Math.round(to * (1 - (1 - done) ** 3)));
-        if (done < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    });
-    watch.observe(ref.current!);
-    return () => {
-      watch.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [to]);
-  return (
-    <span ref={ref}>
-      {value}
-      {suffix}
-    </span>
-  );
-}
-const hats = [
-  {
-    Icon: BrainCircuit,
-    name: "Software",
-    title: "I train the software.",
-    text: "Sometimes the camera needs more examples. I collect them and train the software until it knows what to look for.",
-  },
-  {
-    Icon: Camera,
-    name: "Hardware",
-    title: "I fix the photo.",
-    text: "Other times the photo is the problem. I work with the hardware team to move a light or adjust a camera.",
-  },
-  {
-    Icon: MousePointerClick,
-    name: "Design",
-    title: "I think about people.",
-    text: "I used to design banking apps. If a camera says a part is faulty, I want the person at the screen to see exactly where and why.",
-  },
-];
-const words = [
-  "Computer vision",
-  "Machine learning",
-  "Product design",
-  "Teaching",
-  "Japan",
-  "Cambodia",
-  "South Korea",
-];
-function About() {
-  const [index, pick] = useState(0);
-  const [auto, run] = useState(true);
-  useEffect(() => {
-    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const id = setInterval(() => pick((n) => (n + 1) % hats.length), 4600);
-    return () => clearInterval(id);
-  }, [auto]);
-  const hat = hats[index];
-  return (
-    <section className="meet2" id="about" aria-labelledby="bio-title">
-      <div className="wrap">
-        <div className="meetTop" data-reveal>
-          <div>
-            <span className="eyebrow">About me</span>
-            <h2 id="bio-title">
-              Hi, I’m Theara<span>.</span>
-            </h2>
-          </div>
-          <p>
-            I work at <strong>INTELLIZ in South Korea</strong>. I teach
-            computers to spot things in photos and video. That’s called computer
-            vision.
-          </p>
-        </div>
-        <div
-          className={"hats" + (auto ? " auto" : "")}
-          data-reveal
-          onPointerEnter={() => run(false)}
-          onFocus={() => run(false)}
-        >
-          <div className="hatTabs" role="group" aria-label="What I do">
-            {hats.map(({ Icon, name, title }, i) => (
-              <button
-                key={name}
-                aria-pressed={index === i}
-                onClick={() => {
-                  run(false);
-                  pick(i);
-                }}
-              >
-                <Icon size={22} />
-                <span>
-                  <small>{name}</small>
-                  <strong>{title}</strong>
-                </span>
-                <ArrowUpRight size={18} />
-                <i key={index} />
-              </button>
-            ))}
-          </div>
-          <div className="hatPanel" aria-live="polite">
-            <div className="hatScene" key={index}>
-              <div className={"hatArt art" + index}>
-                <hat.Icon size={64} strokeWidth={1.4} />
-                <i />
-                <i />
-                <i />
-              </div>
-              <h3>{hat.title}</h3>
-              <p>{hat.text}</p>
-            </div>
-          </div>
-        </div>
-        <dl className="bioFacts" data-reveal>
-          {facts.map(([value, suffix, label]) => (
-            <div key={label}>
-              <dt>
-                <Count to={value} suffix={suffix} />
-              </dt>
-              <dd>{label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div className="ticker" aria-hidden="true">
-        <div>
-          {[...words, ...words, ...words, ...words].map((word, i) => (
-            <span key={i}>{word}</span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const praise = [
   [
@@ -325,200 +89,7 @@ const praise = [
     "Senior colleague",
   ],
 ];
-function Recommendations() {
-  return (
-    <section
-      className="praise"
-      id="recommendations"
-      aria-labelledby="praise-title"
-    >
-      <div className="wrap">
-        <div className="praiseIntro" data-reveal>
-          <div>
-            <span className="eyebrow">Recommendations</span>
-            <h2 id="praise-title">People I’ve worked with.</h2>
-          </div>
-          <a className="quietLink" href={linkedIn + "details/recommendations/"}>
-            Read all three on LinkedIn <ArrowUpRight size={16} />
-          </a>
-        </div>
-        <div className="citations three">
-          {praise.map(([quote, name, title, link]) => (
-            <figure key={name} data-reveal>
-              <span className="quoteMark" aria-hidden="true">
-                “
-              </span>
-              <blockquote>{quote}</blockquote>
-              <figcaption>
-                <i aria-hidden="true">
-                  {name
-                    .split(" ")
-                    .map((part) => part[0])
-                    .join("")}
-                </i>
-                <strong>{name}</strong>
-                <span>{title}</span>
-                <span>{link}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
-function Journey() {
-  const [index, pick] = useState(0);
-  const job = jobs[index];
-  return (
-    <section id="experience" className="atlas">
-      <div className="wrap">
-        <div className="atlasBody" data-reveal>
-          <div className="career">
-            <span className="eyebrow">My journey</span>
-            <h2>
-              From design to
-              <br />
-              computer vision.
-            </h2>
-            <p>
-              I built websites in Japan, designed banking tools in Cambodia and
-              now work with AI in South Korea. Pick a country to see more.
-            </p>
-            <div className="timeline" role="group" aria-label="Work history">
-              {jobs.map((j, i) => (
-                <div className="chapter" key={j.company}>
-                  <button
-                    aria-expanded={i === index}
-                    aria-pressed={i === index}
-                    aria-controls={"role" + i}
-                    onClick={() => pick(i)}
-                  >
-                    <span>{j.country}</span>
-                    <strong>{j.company}</strong>
-                    <ArrowUpRight size={17} />
-                  </button>
-                  <div
-                    className="unfold"
-                    id={"role" + i}
-                    aria-hidden={index !== i}
-                    inert={index !== i}
-                  >
-                    <div className="roleText">
-                      <small>{j.role}</small>
-                      <p>{j.text}</p>
-                      {j.links.map(([label, url]) => (
-                        <a className="quietLink" href={url} key={url}>
-                          {label}
-                          <ArrowUpRight size={14} />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="field">
-            <div
-              className="map"
-              role="group"
-              aria-label="Explore my work by country"
-            >
-              <svg viewBox="0 0 720 600" aria-hidden="true">
-                <defs>
-                  <pattern
-                    id="dots"
-                    width="6"
-                    height="6"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <circle cx="3" cy="3" r="1.65" fill="#aaa69e" />
-                  </pattern>
-                  <pattern
-                    id="lines"
-                    width="90"
-                    height="75"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <path
-                      d="M90 0H0V75"
-                      stroke="#c8c1b7"
-                      strokeWidth=".85"
-                      fill="none"
-                    />
-                  </pattern>
-                </defs>
-                <rect width="720" height="600" fill="url(#lines)" />
-                <path d={landPath} fill="url(#dots)" />
-                <g fill="none" stroke="#ad4020" strokeWidth="2.4">
-                  <path
-                    strokeDasharray="6 6"
-                    d="M564 195Q530 494 180 497Q192 179 452 186"
-                  />
-                  <path
-                    key={index}
-                    className="flight"
-                    pathLength="1"
-                    d={
-                      index === 0
-                        ? "M180 497Q192 179 452 186"
-                        : index === 1
-                          ? "M564 195Q530 494 180 497"
-                          : "M180 497Q530 494 564 195"
-                    }
-                  />
-                </g>
-              </svg>
-              {jobs.map((j, i) => (
-                <button
-                  key={i}
-                  style={{
-                    left: stops[i][0] / 7.2 + "%",
-                    top: stops[i][1] / 6 + "%",
-                  }}
-                  className={"pin at" + i}
-                  aria-pressed={i === index}
-                  onClick={() => pick(i)}
-                >
-                  <span>{j.country}</span>
-                </button>
-              ))}
-              <small>Map data · Natural Earth</small>
-            </div>
-
-            <div className="pass">
-              <div className="passMain" key={index} aria-live="polite">
-                <small>
-                  Stop {3 - index} of 3 · {job.time}
-                </small>
-                <strong>{job.country}</strong>
-                <span>
-                  {job.role} · {job.company}
-                </span>
-              </div>
-              <div className="passStamps">
-                {[2, 1, 0].map((i) => (
-                  <button
-                    key={i}
-                    className="stamp"
-                    aria-pressed={i === index}
-                    aria-label={"Show " + jobs[i].country}
-                    onClick={() => pick(i)}
-                  >
-                    <b>{["KR", "KH", "JP"][i]}</b>
-                    <span>0{3 - i}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 const community = [
   [
     "Teaching",
@@ -549,281 +120,661 @@ const community = [
     "https://www.seaobservatory.org",
   ],
 ];
-const tileArt = [
-  <div className="tileArt artDots">
-    {Array.from({ length: 36 }, (_, i) => (
-      <i key={i} style={{ animationDelay: (i % 12) * 0.11 + "s" }} />
-    ))}
-  </div>,
-  <div className="tileArt artTalk">
-    <i>Design</i>
-    <i>Web</i>
-    <i>Careers</i>
-  </div>,
-  <div className="tileArt artLink">
-    <b>Japan</b>
-    <i />
-    <b>Cambodia</b>
-  </div>,
-  <div className="tileArt artSite">
-    <div>
-      <i />
-      <i />
-      <i />
-      <span>seaobservatory.org</span>
-    </div>
-    <p>
-      <i />
-      <i />
-      <i />
-    </p>
-  </div>,
+
+const contents = [
+  ["projects", "Projects"],
+  ["code", "Code lab"],
+  ["experience", "Journey"],
+  ["community", "Teaching"],
+  ["writing", "Writing"],
+  ["contact", "Contact"],
 ];
-function Community() {
+const sections = [["about", "Introduction"], ...contents];
+function Header() {
+  const [open, set] = useState(false);
+  const [here, mark] = useState("");
+  const [atLastLink, setAtLastLink] = useState(false);
+  const [scrolled, dock] = useState(false);
+  useEffect(() => {
+    const rail = document.getElementById("contents");
+    if (!rail || !matchMedia("(max-width:900px)").matches) return;
+    const active =
+      rail.querySelector<HTMLElement>("[aria-current]") ??
+      (rail.firstElementChild as HTMLElement);
+    if (!active) return;
+    const bounds = active.getBoundingClientRect(),
+      box = rail.getBoundingClientRect();
+    if (bounds.left < box.left + 6 || bounds.right > box.right - 6) {
+      rail.scrollTo({
+        left:
+          rail.scrollLeft +
+          bounds.left -
+          box.left -
+          (box.width - bounds.width) / 2,
+        behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+  }, [here, scrolled, open]);
+  useEffect(() => {
+    const stops = contents.map(([id]) => document.getElementById(id)!);
+    let frame = 0;
+    function locate() {
+      frame = 0;
+      dock((prev) => scrollY > (prev ? 4 : 18));
+      if (scrollY > 18) set(false);
+      const atEnd =
+        window.scrollY + innerHeight >=
+        document.documentElement.scrollHeight - 3;
+      const current = stops
+        .filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.32)
+        .pop();
+      mark(atEnd ? "contact" : (current?.id ?? ""));
+    }
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(locate);
+    };
+    locate();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", locate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", locate);
+    };
+  }, []);
   return (
-    <section id="community" className="campus">
-      <div className="wrap">
-        <div className="campusHead" data-reveal>
-          <div>
-            <span className="eyebrow">Teaching &amp; community</span>
-            <h2>What I do outside work.</h2>
-          </div>
-          <p>
-            I teach, give talks, do research and write about what I learn along
-            the way.
-          </p>
-        </div>
-        <div className="bento">
-          {community.map(([topic, a, b, cta, url], i) => (
-            <article
-              className={"tile tile" + i}
-              key={topic}
-              data-reveal
-              style={{ "--i": i } as React.CSSProperties}
+    <header
+      className={
+        "folioHead" + (scrolled ? " docked" : "") + (open ? " menuOpen" : "")
+      }
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          set(false);
+          document.querySelector<HTMLButtonElement>(".bookMenu")?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) set(false);
+      }}
+    >
+      <Link className="byline" href="#top" onClick={() => set(false)}>
+        <svg
+          width="37"
+          height="28"
+          viewBox="0 0 37 28"
+          aria-hidden="true"
+          fill="currentColor"
+        >
+          <path d="M0 2h6v10L14 2h7L11 14l10 12h-7L6 16v10H0zM23 2h14v6h-5v18h-6V8h-8z" />
+          <rect x="17" y="11" width="6" height="6" fill="#f55b20" />
+        </svg>
+        Kim Theara
+      </Link>
+      <div className="navigator">
+        <Key
+          className="bookMenu"
+          aria-expanded={open}
+          aria-controls="contents"
+          onClick={() => set(!open)}
+        >
+          Menu {open ? <X size={17} /> : <Menu size={17} />}
+        </Key>
+        <nav
+          onScroll={(event) => {
+            const rail = event.currentTarget;
+            setAtLastLink(
+              rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2,
+            );
+          }}
+          id="contents"
+          aria-label="Main"
+          className={open ? "expanded" : ""}
+        >
+          {contents.map(([id, label]) => (
+            <Link
+              href={"#" + id}
+              aria-current={here === id ? "location" : undefined}
+              key={id}
+              onClick={() => set(false)}
             >
-              <div aria-hidden="true">{tileArt[i]}</div>
-              {i === 0 && (
-                <div className="tileNum">
-                  <Count to={600} suffix="+" />
-                  <span>students taught</span>
-                </div>
-              )}
-              <h3>{topic}</h3>
-              <p>{a}</p>
-              <p>{b}</p>
-              <a className="under" href={url}>
-                {cta} <ArrowUpRight size={15} />
-              </a>
-            </article>
+              {label}
+              {id === "contact" && <ArrowUpRight size={14} />}
+            </Link>
           ))}
-          <article
-            className="tile tile4"
-            data-reveal
-            style={{ "--i": 4 } as React.CSSProperties}
+        </nav>
+        <button
+          type="button"
+          className="moreSections"
+          aria-controls="contents"
+          aria-label={atLastLink ? "Earlier sections" : "More sections"}
+          onClick={() => {
+            const rail = document.getElementById("contents")!;
+            rail.scrollTo({
+              left: atLastLink ? 0 : rail.scrollWidth,
+              behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+                ? "instant"
+                : "smooth",
+            });
+          }}
+        >
+          <ChevronRight
+            size={17}
+            style={{ transform: atLastLink ? "rotate(180deg)" : undefined }}
+          />
+        </button>
+        <Ticker />
+      </div>
+      <ReaderMap items={sections} />
+    </header>
+  );
+}
+const cases = [
+  [
+    "Hidden scratches",
+    "Would a second light catch more scratches?",
+    "A scratch casts a tiny shadow. Light from another angle can make it easier to see.",
+    "Try a second light on the same 40 scratched parts. How many more scratches can the camera see? How many good parts would someone have to check again?",
+  ],
+  [
+    "Box counts",
+    "Five boxes. Why does the screen say ten?",
+    "When a box passes behind a post, the camera loses sight of it. If it gets a new number on the other side, the shop may promise a customer a box it doesn’t have.",
+    "Choose “Track each box” to keep its number during a short gap. Make the gap wider to see when that stops working.",
+  ],
+  [
+    "Missed defects",
+    "How can a camera be 99% right and miss every fault?",
+    "Imagine 1,000 parts. Only ten are faulty. A system that approves everything scores 99% and still misses all ten.",
+    "Try sending uncertain parts to a person. How many checks would you ask someone to do to catch the last fault?",
+  ],
+];
+function Experiments({
+  choice,
+  pick,
+}: {
+  choice: number;
+  pick: (i: number) => void;
+}) {
+  const [, title, story, hint] = cases[choice];
+  return (
+    <section id="projects" className="paperBand">
+      <div className="pageWidth bookChapter" id="approach">
+        <div className="chapterHead">
+          <div className="label">01 / Interactive projects</div>
+          <div
+            className="casePicker"
+            onClick={(e) => {
+              const tab = (e.target as HTMLElement).closest("button");
+              const rail = e.currentTarget;
+              if (tab && rail.scrollWidth > rail.clientWidth) {
+                const delta =
+                  tab.getBoundingClientRect().left -
+                  rail.getBoundingClientRect().left -
+                  (rail.clientWidth - tab.offsetWidth) / 2;
+                rail.scrollBy({
+                  left: delta,
+                  behavior: matchMedia("(prefers-reduced-motion:reduce)")
+                    .matches
+                    ? "instant"
+                    : "smooth",
+                });
+              }
+            }}
+            role="group"
+            aria-label="Choose a simulation"
           >
-            <div className="shelf" aria-label="Selected articles">
-              <a aria-label="Read my typography guide" href={community[0][4]}>
-                <b>Aa</b>
-                <span>Typography in UI</span>
-              </a>
-              <a
-                aria-label="Read about the golden ratio"
-                href="https://medium.com/design-bootcamp/golden-ratio-in-user-interface-d70f4d652872"
+            {cases.map(([label], i) => (
+              <Key
+                key={label}
+                aria-pressed={i === choice}
+                onClick={() => pick(i)}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 140 100"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
+                {label}
+              </Key>
+            ))}
+          </div>
+        </div>
+        <div className="twoPages turnPage" key={choice}>
+          <div>
+            <h3>{title}</h3>
+            <p>{story}</p>
+            <p>{hint}</p>
+            <Link className="inkLink" href={studyLink(scenarios[choice].slug)}>
+              Explore the full test <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="testPaper">
+            <small>Simulation with sample data</small>
+            <Trial id={choice} />
+          </div>
+        </div>
+        <Lab />
+      </div>
+    </section>
+  );
+}
+const positions = [
+  [452, 186],
+  [180, 497],
+  [564, 195],
+];
+function Journey() {
+  const [active, setActive] = useState(0);
+  const job = jobs[active];
+  function visit(id: number, fromMap = false) {
+    setActive(id);
+    if (id < 0) return;
+    // Keep the selected entry and ticket clear of the fixed navigation.
+    requestAnimationFrame(() => {
+      const entry = document.getElementById("post-" + id)?.parentElement;
+      const ticket = document.querySelector<HTMLElement>("#experience .ticket");
+      if (!entry || !ticket) return;
+      if (fromMap) {
+        ticket.closest(".routeMap")?.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      const row = entry.getBoundingClientRect();
+      const top = Math.min(row.top, ticket.getBoundingClientRect().top);
+      const bottom = Math.max(
+        row.bottom,
+        ticket.getBoundingClientRect().bottom,
+      );
+      const margin = innerWidth <= 900 ? 104 : 122;
+      const start = entry.closest(".places")!.getBoundingClientRect().top;
+      const chapter = entry.closest("#experience")!.getBoundingClientRect().top;
+      if (innerWidth > 800 && bottom - chapter < innerHeight - 8) {
+        if (Math.abs(chapter) > 2) window.scrollBy({ top: chapter });
+      } else if (bottom - start + margin < innerHeight - 6) {
+        window.scrollBy({ top: start - margin });
+      } else if (top < margin || bottom > innerHeight - 20) {
+        window.scrollBy({ top: top - margin });
+      }
+    });
+  }
+  return (
+    <section id="experience">
+      <div className="pageWidth twoPages bookChapter">
+        <div>
+          <div className="label">03 / My journey</div>
+          <h2>From websites to factory floors</h2>
+          <p>
+            In Japan, I built websites. In Cambodia, I designed banking tools.
+            Now I work on factory inspections in South Korea. One question has
+            stayed with me. What does someone need to see before they can make a
+            decision?
+          </p>
+          <div className="places">
+            {[2, 1, 0].map((id) => (
+              <div key={id}>
+                <Key
+                  aria-pressed={active === id}
+                  aria-expanded={active === id}
+                  aria-controls={"post-" + id}
+                  onClick={() => visit(active === id ? -1 : id)}
                 >
-                  <path d="M5 10h130v80H5zM85 10v80m0-50h50m-30 0V10m0 20H85m12 0v10" />
+                  <Roll>{jobs[id].country}</Roll>
+                  <span>{jobs[id].company}</span>
+                  <Plus size={18} />
+                </Key>
+                <div
+                  id={"post-" + id}
+                  hidden={active !== id}
+                  className="jobNote"
+                >
+                  <div className="label">{jobs[id].role}</div>
+                  <p>{jobs[id].text}</p>
+                  {jobs[id].links.map(([label, url]) => (
+                    <Link className="inkLink" key={url} href={url}>
+                      {label} ↗
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="routeMap">
+          <div className="atlas">
+            <svg viewBox="0 0 720 600" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="screen"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="3" cy="3" r="1.7" fill="#a9a89f" />
+                </pattern>
+              </defs>
+              <path d={landPath} fill="url(#screen)" />
+              <path
+                d="M564 195 Q530 494 180 497 Q192 179 452 186"
+                fill="none"
+                stroke="#eeeae0"
+                strokeWidth="1.5"
+                strokeDasharray="5 6"
+                opacity=".55"
+              />
+              {job && (
+                <g key={active} className="itinerary">
                   <path
-                    strokeWidth="3"
-                    d="M5 10a80 80 0 0 0 80 80 50 50 0 0 0 50-50 30 30 0 0 0-30-30 20 20 0 0 0-20 20 10 10 0 0 0 10 10"
+                    className="tripLine"
+                    pathLength="1"
+                    d={
+                      [
+                        "M180 497 Q192 179 452 186",
+                        "M564 195 Q530 494 180 497",
+                        "M564 195 Q530 494 180 497 Q192 179 452 186",
+                      ][active]
+                    }
+                    fill="none"
+                    stroke="#ff8b52"
+                    strokeWidth="2.7"
+                    strokeLinecap="round"
                   />
-                </svg>
-                <span>The golden ratio</span>
-              </a>
-              <a
-                aria-label="Read about working in Japan"
-                href={jobs[2].links[1][1]}
+                  <circle
+                    className="sonar"
+                    cx={positions[active][0]}
+                    cy={positions[active][1]}
+                    r="14"
+                    stroke="#ff8b52"
+                    fill="none"
+                    strokeWidth="2.5"
+                  />
+                </g>
+              )}
+            </svg>
+            {positions.map(([x, y], id) => (
+              <Key
+                key={id}
+                aria-pressed={active === id}
+                onClick={() => visit(id, true)}
+                style={{ left: x / 7.2 + "%", top: y / 6 + "%" }}
               >
-                <b aria-hidden="true"></b>
-                <span>Two years in Japan</span>
-              </a>
+                {jobs[id].country}
+              </Key>
+            ))}
+          </div>
+          {job && (
+            <div className="ticket" key={active} role="status">
+              <div className="ticketMain">
+                <div className="issue">
+                  <span>Journey / 0{3 - active}</span>
+                  <span>{job.time}</span>
+                </div>
+                <strong>{job.country}</strong>
+                <span>{job.company}</span>
+              </div>
+              <div className="stub">
+                <b>{["KR", "KH", "JP"][active]}</b>
+                <i />
+              </div>
             </div>
-            <h3>Things I wrote</h3>
-            <a className="under" href="https://medium.com/@thearakim68">
-              All writing <ArrowUpRight size={15} />
-            </a>
-          </article>
+          )}
         </div>
       </div>
     </section>
   );
 }
-function Contact() {
-  const [status, set] = useState("");
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      set("Copied");
-    } catch {
-      set("Select the email address to copy it");
-    }
-  }
+const lessonPreviews = [
+  "How can you tell when someone needs help using an app?",
+  "What helped me move from design to web development?",
+  "When does an AI tool need more than a translation?",
+  "How can people explore the AI rules in their country?",
+];
+function Learning() {
   return (
-    <>
-      <section className="reach2" id="contact" aria-labelledby="invitation-title">
-        <div className="wrap reachGrid" data-reveal>
-          <div className="reachText">
-            <span className="reachNote">
-              <i /> Open to projects and roles
-            </span>
-            <h2 id="invitation-title">Let’s talk about your project.</h2>
-            <p>
-              Tell me what you’re working on. A project, a role on your team or
-              just a question. I’d love to hear about it.
-            </p>
+    <section id="community">
+      <div className="pageWidth bookChapter twoPages">
+        <div>
+          <div className="label">04 / Teaching &amp; community</div>
+          <h2>What would you have to explain?</h2>
+          <p>
+            When I teach app design, I ask students to imagine sitting next to
+            someone using their app for the first time. Any moment they want to
+            jump in and help is a good place to start redesigning.
+          </p>
+          <div className="studentCount">
+            <div className="students">
+              <Counter value={600} />
+              <span>+</span>
+            </div>
+            <div className="label">Students I’ve taught in Cambodia</div>
           </div>
-          <div className="reachCard">
-            <small>Email me</small>
-            <a className="reachMail" href={"mailto:" + email}>
-              <span>{email}</span>
-              <ArrowUpRight size={22} />
-            </a>
-            <div className="reachRow">
-              <button
-                aria-label="Copy email address"
-                title="Copy email address"
-                onClick={copy}
+        </div>
+        <div className="lessons">
+          {community.map(([title, a, b, label, url], i) => (
+            <details name="lessons" key={title} open={i === 0}>
+              <summary>
+                <Roll>{title}</Roll>
+                <span className="notePreview" role="tooltip">
+                  <b>
+                    {title} / 0{i + 1}
+                  </b>
+                  {lessonPreviews[i]}
+                </span>
+                <Plus size={18} />
+              </summary>
+              <ul>
+                <li>{a}</li>
+                <li>{b}</li>
+              </ul>
+              <Link href={url} className="inkLink">
+                {label} ↗
+              </Link>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+const previews = [
+  "What I learned from living and working in Japan.",
+  "Choosing type that makes a screen easier to read.",
+  "Exploring proportion and spacing in interface design.",
+  "More essays on design, technology and life abroad.",
+];
+function Notes() {
+  const [i, set] = useState(0);
+  const [paused, pause] = useState(false);
+  const [ref, visible] = useVisible<HTMLElement>(0.22);
+  const reduced = useReduced();
+  useEffect(() => {
+    if (!visible || paused || reduced) return;
+    const timer = window.setTimeout(
+      () => set((n) => (n + 1) % praise.length),
+      11000,
+    );
+    return () => clearTimeout(timer);
+  }, [visible, paused, reduced, i]);
+  return (
+    <section id="writing" className="bookChapter pageWidth twoPages">
+      <div>
+        <div className="label">05 / Writing</div>
+        <h2>Notes along the way</h2>
+        {[
+          ["Two years in Japan", jobs[2].links[1][1]],
+          ["A guide to typography", community[0][4]],
+          [
+            "The golden ratio in UI design",
+            "https://medium.com/design-bootcamp/golden-ratio-in-user-interface-d70f4d652872",
+          ],
+          ["More on Medium", community[2][4]],
+        ].map(([label, url], n) => (
+          <Link className="noteLink" key={url} href={url}>
+            {label}
+            <span className="notePreview">
+              <b>Note / 0{n + 1}</b>
+              {previews[n]}
+            </span>
+            <ArrowUpRight size={19} />
+          </Link>
+        ))}
+      </div>
+      <aside
+        ref={ref}
+        id="recommendations"
+        className={(visible ? "reading " : "") + (paused ? "still" : "")}
+      >
+        <Link className="inkLink" href={linkedIn + "details/recommendations/"}>
+          From my colleagues ↗
+        </Link>
+        <blockquote key={i} className="turnPage">
+          <span className="quoteWords">
+            {Array.from("“" + praise[i][0] + "”").map((ch, j) => (
+              <span key={j} style={{ animationDelay: j * 25 + "ms" }}>
+                {ch}
+              </span>
+            ))}
+          </span>
+          <cite>
+            {praise[i][1]} · {praise[i][2]}
+          </cite>
+        </blockquote>
+        <div className="quotePick">
+          {praise.map(([, name], n) => (
+            <Key
+              key={name}
+              aria-label={"Read " + name + "’s note"}
+              aria-pressed={i === n}
+              onClick={() => {
+                set(n);
+                pause(true);
+              }}
+            >
+              {n + 1}
+            </Key>
+          ))}
+          {!reduced && (
+            <Switch
+              paused={paused}
+              toggle={() => pause(!paused)}
+              label="testimonials"
+            />
+          )}
+        </div>
+      </aside>
+    </section>
+  );
+}
+// A woven field of words from the projects, kept out of the reading order.
+function WordTexture() {
+  const thread =
+    "CAMERA   LIGHT   SEE   ASK   KAGAWA   MODEL   LEARN   SHARE   KHMER   TEACH   FOCUS   COUNT   PIXEL   TEST   LISTEN   DESIGN   BUILD   REPEAT   ";
+  return (
+    <svg
+      className="wordTexture"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <pattern
+          id="field-type"
+          patternUnits="userSpaceOnUse"
+          width="720"
+          height="168"
+        >
+          {Array.from({ length: 12 }, (_, i) => {
+            const j = (i * 23) % thread.length;
+            return (
+              <text
+                key={i}
+                x="0"
+                y={11 + i * 14}
+                textLength="720"
+                lengthAdjust="spacingAndGlyphs"
+                xmlSpace="preserve"
+                opacity={0.65 + ((i * 7) % 5) * 0.08}
               >
-                {status === "Copied" ? <Check size={16} /> : <Copy size={16} />}
-                {status === "Copied" ? "Copied" : "Copy email"}
-              </button>
-              <a href={linkedIn}>
-                LinkedIn <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <span className="reachStatus" role="status">
-              {status === "Copied" ? "" : status}
-            </span>
-          </div>
+                {thread.slice(j) + thread.slice(0, j)}
+              </text>
+            );
+          })}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#field-type)" />
+    </svg>
+  );
+}
+function End() {
+  const [status, set] = useState("");
+  return (
+    <footer id="contact" className="lastPage">
+      <WordTexture />
+      <div className="pageWidth">
+        <h2>What caught your eye?</h2>
+        <p>
+          If you’ve seen something like this at work or in class, I’d love to
+          hear your story.
+        </p>
+        <div className="mailRow">
+          <Link href={"mailto:" + email}>{email}</Link>
+          <Key
+            aria-label="Copy email"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(email);
+                set("Copied");
+              } catch {
+                set("Select the address to copy it.");
+              }
+            }}
+          >
+            {status === "Copied" ? <Check size={17} /> : <Copy size={17} />}
+            <span role="status">{status}</span>
+          </Key>
         </div>
-      </section>
-      <footer className="finale">
-        <div className="wrap finaleTop" data-reveal>
-          <div className="finaleIntro">
-            <p>
-              Computer vision and machine learning, with a designer’s eye.
-            </p>
-            <LocalTime />
-          </div>
-          <div className="finaleLinks">
-            <div>
-              <small>Explore</small>
-              <a href="#approach">How I work</a>
-              <a href="#about">About me</a>
-              <a href="#projects">Projects</a>
-              <a href="#experience">My journey</a>
-            </div>
-            <div>
-              <small>More</small>
-              <a href="#recommendations">Recommendations</a>
-              <a href="#community">Teaching</a>
-              <a href="#contact">Contact</a>
-            </div>
-            <div>
-              <small>Elsewhere</small>
-              <a href={linkedIn}>LinkedIn ↗</a>
-              <a href="https://github.com/thearakim68">GitHub ↗</a>
-              <a href="https://medium.com/@thearakim68">Medium ↗</a>
-            </div>
-          </div>
-          <a href="#top" className="toTop" aria-label="Back to top">
-            <ArrowUp size={19} />
-          </a>
-        </div>
-        <a className="finaleMark" href="#top" aria-label="Kim Theara, back to top">
-          Kim Theara<span>.</span>
-        </a>
-        <div className="wrap finaleBase">
+        <div className="colophon">
           <span>© {new Date().getFullYear()} Kim Theara</span>
-          <span>Japan → Cambodia → South Korea</span>
+          <Link href={linkedIn}>
+            LinkedIn <ArrowUpRight size={15} />
+          </Link>
+          <Link href="https://github.com/thearakim68">
+            GitHub <ArrowUpRight size={15} />
+          </Link>
+          <Link href="#top">
+            Back to top <ArrowUp size={16} />
+          </Link>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }
 function Home({ choice, pick }: { choice: number; pick: (i: number) => void }) {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const item of entries)
-          if (item.isIntersecting) {
-            item.target.classList.add("inFrame");
-            observer.unobserve(item.target);
-          }
-      },
-      { rootMargin: "0px 0px -5% 0px" },
-    );
-    document
-      .querySelectorAll(".resolve,.portfolio,.atlas")
-      .forEach((el) => observer.observe(el));
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        for (const item of entries)
-          if (item.isIntersecting) {
-            item.target.classList.add("seen");
-            reveal.unobserve(item.target);
-          }
-      },
-      { rootMargin: "0px 0px -7% 0px" },
-    );
-    document
-      .querySelectorAll("[data-reveal]")
-      .forEach((el) => reveal.observe(el));
-    return () => {
-      observer.disconnect();
-      reveal.disconnect();
-    };
-  }, []);
-  function select(i: number, automatic = false) {
-    if (automatic) return pick(i);
+  function choose(i: number) {
     const u = new URL(location.href);
-    u.searchParams.set("hero", scenarios[i]?.slug ?? "tracking");
-    if (u.hash === "#top") u.hash = "";
-    try {
-      history.replaceState(null, "", u.href);
-    } catch {
-      /* Local files may disallow URL changes. */
-    }
+    u.searchParams.set("hero", scenarios[i].slug);
+    if (location.protocol !== "file:") history.replaceState(null, "", u.href);
     pick(i);
   }
   return (
-    <div id="top" className="filmSite">
-      <a className="skip" href="#main">
+    <div id="top" className="fieldNotes">
+      <Link className="skip" href="#main">
         Skip to content
-      </a>
-      <Navigation />
+      </Link>
+      <Header />
       <main id="main">
-        <Opening choice={choice} pick={select} />
-        <Process choice={choice} pick={select} />
-        <About />
-        <Lab />
+        <Cover choice={choice} pick={pick} />
+        <div className="iris">
+          <Experiments choice={choice} pick={choose} />
+        </div>
+        <Studio choice={choice} pick={choose} />
         <Journey />
-        <Recommendations />
-        <Community />
+        <Learning />
+        <Notes />
       </main>
-      <Contact />
+      <End />
     </div>
   );
 }
-
 export default function App({
   slug = "",
-  variant = 1,
+  variant = 0,
 }: {
   slug?: string;
   variant?: number;
@@ -834,6 +785,7 @@ export default function App({
       ? location.hash.slice(7)
       : slug,
   );
+  useEntrances(current);
   const simple = studies.findIndex((s) => s.slug === current);
   const featured = scenarios.findIndex((s) => s.slug === current);
   useEffect(() => {
@@ -861,7 +813,7 @@ export default function App({
       const aliases: Record<string, string> = {
         work: "projects",
         research: "community",
-        writing: "community",
+
         connect: "contact",
         testimonials: "recommendations",
       };

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#f3f0e9" />
     <link rel="icon" href="/favicon.svg" />
     <link
       rel="preload"
@@ -17,90 +17,19 @@
       name="description"
       content="Kim Theara works on computer vision and machine learning in South Korea. Explore interactive inspection, tracking and classification experiments."
     />
-    <meta name="google-site-verification" content="ZJqVZcdaGNpSF4VROjV4gmVpwu0MkGTr14GPbbuFkyM" />
+    <meta
+      name="google-site-verification"
+      content="ZJqVZcdaGNpSF4VROjV4gmVpwu0MkGTr14GPbbuFkyM"
+    />
     <meta name="msvalidate.01" content="BC1B6C384998C8AB07B1D8E3211028A9" />
-    <link rel="me" href="https://www.linkedin.com/in/kimtheara-productdesign-ai-expert/" />
+    <link
+      rel="me"
+      href="https://www.linkedin.com/in/kimtheara-productdesign-ai-expert/"
+    />
     <link rel="me" href="https://medium.com/@thearakim68" />
   </head>
   <body>
-    <div
-      id="arrival"
-      hidden
-      role="status"
-      aria-label="Loading Kim Theara’s portfolio"
-    >
-      <div class="lens" aria-hidden="true">
-        <div class="focusBox">
-          <div class="corner"></div>
-          <div class="corner"></div>
-          <div class="corner"></div>
-          <div class="corner"></div>
-          <div class="word"><span>Kim</span><span>Theara<em>.</em></span></div>
-          <div class="sweep"></div>
-          <div class="chip">In focus · 99%</div>
-        </div>
-        <div class="readout">
-          <span>Computer vision &amp; machine learning</span>
-          <span class="count">0%</span>
-        </div>
-        <div class="meterLine"><span></span></div>
-      </div>
-    </div>
-    <script>
-      // Show the opening screen while the first scene loads, even before React starts.
-      (() => {
-        const screen = document.getElementById("arrival");
-        const motion = matchMedia("(prefers-reduced-motion: reduce)");
-        if (
-          motion.matches ||
-          location.hash ||
-          location.pathname.includes("/study/")
-        ) {
-          screen.remove();
-          return;
-        }
-        const started = performance.now(),
-          liftAt = started + 1550,
-          count = screen.querySelector(".count");
-        let departure, frame;
-        const tick = (now) => {
-          const done = Math.min(1, (now - started) / 1400);
-          count.textContent = Math.round(100 * done * (2 - done)) + "%";
-          if (done < 1) frame = requestAnimationFrame(tick);
-        };
-        const remove = () => {
-          cancelAnimationFrame(frame);
-          clearTimeout(departure);
-          clearTimeout(limit);
-          motion.removeEventListener("change", remove);
-          document.removeEventListener("focusin", remove);
-          screen.remove();
-        };
-        const reveal = () => {
-          clearTimeout(limit);
-          if (!screen.isConnected || screen.classList.contains("clear")) return;
-          screen.classList.add("clear");
-          setTimeout(remove, 900);
-        };
-        screen.hidden = false;
-        frame = requestAnimationFrame(tick);
-        motion.addEventListener("change", remove);
-        document.addEventListener("focusin", remove);
-        // Count loading time toward the intro so slower connections don’t wait twice.
-        screen.addEventListener(
-          "paintable",
-          () => {
-            departure = setTimeout(
-              reveal,
-              Math.max(0, liftAt - performance.now()),
-            );
-          },
-          { once: true },
-        );
-        // A stalled network must never trap visitors behind the intro.
-        const limit = setTimeout(reveal, 3200);
-      })();
-    </script>
+    <div class="boot" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

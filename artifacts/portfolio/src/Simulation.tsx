@@ -1,3 +1,4 @@
+import { Key, Link } from "./Motion";
 import { useEffect, useRef, useState, useMemo } from "react";
 import {
   ArrowLeft,
@@ -59,7 +60,7 @@ function Stats({ values }: { values: Record<string, number | string> }) {
 }
 function Save({ lines, file }: { lines: (string | number)[][]; file: string }) {
   return (
-    <button
+    <Key
       className="under csv"
       onClick={() => {
         const blob = new Blob(
@@ -74,7 +75,7 @@ function Save({ lines, file }: { lines: (string | number)[][]; file: string }) {
       }}
     >
       Download results <Download size={16} />
-    </button>
+    </Key>
   );
 }
 function Surface() {
@@ -105,13 +106,13 @@ function Surface() {
         <div className="dials">
           <div className="compare">
             {["One light", "Two lights"].map((name, i) => (
-              <button
+              <Key
                 key={name}
                 aria-pressed={dual === !!i}
                 onClick={() => set(!!i)}
               >
                 {name}
-              </button>
+              </Key>
             ))}
           </div>
           <Slider label="Detection cutoff" v={cut} max={65} update={adjust} />
@@ -175,7 +176,7 @@ function Replay() {
   const [gap, set] = useState(15),
     [memory, keep] = useState(0);
   const frames = useMemo(() => track(gap, memory), [gap, memory]),
-    end = frames.at(-1)!;
+    end = frames[frames.length - 1];
   return (
     <div className="console">
       <Conveyor gap={gap} memory={memory} />
@@ -276,9 +277,9 @@ function Quality() {
           update={price}
         />
         <Slider label="Review cutoff" v={cut} update={set} />
-        <button className="action" onClick={() => set(suggested)}>
+        <Key className="action" onClick={() => set(suggested)}>
           Use suggested cutoff of {suggested}
-        </button>
+        </Key>
         <Stats
           values={{
             Missed: r.fn,
@@ -329,13 +330,13 @@ export function Simulation({ id }: { id: number }) {
   return (
     <main className="wrap study sim">
       <header>
-        <a href={backLink()}>
+        <Link href={backLink()}>
           <ArrowLeft />
           All projects
-        </a>
-        <a href={studyLink(next.slug)}>
+        </Link>
+        <Link href={studyLink(next.slug)}>
           Next study <ArrowRight />
-        </a>
+        </Link>
       </header>
       <div className="lead">
         <small>Independent simulation / {s.topic}</small>
@@ -345,9 +346,9 @@ export function Simulation({ id }: { id: number }) {
       <section className="labSpace">
         <div className="simTop">
           <h2>Try it yourself</h2>
-          <button onClick={() => start(reset + 1)}>
+          <Key onClick={() => start(reset + 1)}>
             <RotateCcw size={16} /> Reset
-          </button>
+          </Key>
         </div>
         <div key={reset}>
           {id === 0 ? <Surface /> : id === 1 ? <Replay /> : <Quality />}
@@ -374,15 +375,15 @@ export function Simulation({ id }: { id: number }) {
           <h3>Where it breaks</h3>
           <p>{s.limit}</p>
           <h3>Further reading</h3>
-          <a className="under" href={s.source[1]}>
+          <Link className="under" href={s.source[1]}>
             {s.source[0]} <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
       </article>
-      <a className="next" href={studyLink(next.slug)}>
+      <Link className="next" href={studyLink(next.slug)}>
         <small>Next project</small>
         {next.title} <ArrowRight />
-      </a>
+      </Link>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { Key } from "./Motion";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { Pause, Play, RotateCcw, Sun, Eye, EyeOff } from "lucide-react";
 import { track, frames, contrast, fit } from "./experiments";
@@ -281,7 +282,7 @@ export function Conveyor({ gap, memory }: { gap: number; memory: number }) {
         </g>
       </svg>
       <div className="tape">
-        <button
+        <Key
           onClick={toggle}
           aria-label={
             playing
@@ -292,7 +293,7 @@ export function Conveyor({ gap, memory }: { gap: number; memory: number }) {
           }
         >
           {playing ? <Pause /> : frame === frames ? <RotateCcw /> : <Play />}
-        </button>
+        </Key>
         <input
           type="range"
           min="0"
@@ -376,10 +377,10 @@ export function AuditHero() {
         role="img"
         aria-label="One thousand parts, ten with defects"
       />
-      <button aria-pressed={reveal} onClick={() => set(!reveal)}>
+      <Key aria-pressed={reveal} onClick={() => set(!reveal)}>
         {reveal ? <EyeOff size={19} /> : <Eye size={19} />}
         {reveal ? "Hide defects" : "Reveal missed defects"}
-      </button>
+      </Key>
       <div className="reading" aria-live="polite">
         {reveal
           ? "10 defects missed · 0 caught"

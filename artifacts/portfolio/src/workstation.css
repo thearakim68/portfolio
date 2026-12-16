@@ -1,0 +1,923 @@
+/* Section 02. The lab fills the viewport once the introduction has passed. */
+#code {
+  background: #e9e6de;
+}
+.fieldNotes .labIntro {
+  padding-bottom: clamp(52px, 6vw, 106px);
+}
+.fieldNotes .labIntro h2 {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.fieldNotes .labIntro p {
+  margin-top: 21px;
+  max-width: 56ch;
+}
+.labJump {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 22px;
+  padding-block: 7px;
+  border-bottom: 1px solid;
+  font: var(--mono);
+  text-transform: uppercase;
+}
+.workstation {
+  --edge: #42423d;
+  --quiet: #b7b7ac;
+  --accent: #ff935f;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: #1b1c1a;
+  color: #edece6;
+  font:
+    14px/1.5 Consolas,
+    "Liberation Mono",
+    monospace;
+  letter-spacing: 0;
+  isolation: isolate;
+  overflow: clip;
+}
+.workstation :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+}
+.fieldNotes .workstation :is(button, a):hover {
+  color: var(--accent);
+}
+.fieldNotes .workstation :focus-visible {
+  outline: 2px solid #ffab7b;
+  outline-offset: -2px;
+}
+.windowBar,
+.labStatus,
+.runRow,
+.fileBar,
+.filesTitle,
+.reportTitle,
+.exports,
+.chartRead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.windowBar,
+.filesTitle,
+.reportTitle,
+.fileBar,
+.labStatus,
+.fileSelect,
+.exports,
+.sourcePath,
+.reportState {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.windowBar {
+  min-height: 112px;
+  padding: 16px 154px 16px 2.1vw;
+  border-bottom: 1px solid var(--edge);
+  background: #252623;
+}
+.windowBar span,
+.labTerminal > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.windowBar span svg,
+.labTerminal svg,
+.fileRail button svg {
+  color: var(--accent);
+}
+.windowBar button {
+  padding: 6px 12px;
+  border: 1px solid #565751;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: clamp(215px, 19vw, 345px) minmax(0, 1fr) minmax(
+      318px,
+      30%
+    );
+  flex: 1;
+  min-height: max(525px, 100svh - 268px);
+}
+.workstation:fullscreen {
+  overflow: auto;
+  min-height: 0;
+  height: 100dvh;
+}
+.workstation:fullscreen .windowBar {
+  min-height: 54px;
+  padding: 10px 24px;
+}
+.fileRail {
+  background: #222320;
+  border-right: 1px solid var(--edge);
+}
+.filesTitle,
+.fileBar,
+.reportState {
+  height: 51px;
+  border-bottom: 1px solid var(--edge);
+}
+.filesTitle {
+  padding: 0 20px;
+}
+.filesTitle span {
+  color: var(--quiet);
+  font-size: 11px;
+}
+.fileSelect {
+  display: none;
+}
+.fieldNotes .fileRail details {
+  border: none;
+  padding: 0 9px;
+  margin-top: 14px;
+}
+.fieldNotes .fileRail summary {
+  font:
+    12px/1.3 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  justify-content: flex-start;
+  color: #c7c6bf;
+  padding: 9px 6px;
+  gap: 8px;
+}
+.fieldNotes .fileRail details summary svg {
+  transform: none;
+}
+.fieldNotes .fileRail details:not([open]) summary svg:first-child {
+  transform: rotate(-90deg);
+}
+.fieldNotes .fileRail summary:hover {
+  color: white;
+}
+.fileRail button {
+  position: relative;
+  width: 100%;
+  padding: 7px 6px 7px clamp(19px, 2.05vw, 38px);
+  text-align: left;
+  font-size: clamp(12px, 0.98vw, 16px);
+  border-radius: 3px;
+}
+.fileRail button i {
+  margin-left: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.fileRail button[aria-pressed="true"] {
+  background: #403d35;
+  color: #fff;
+  box-shadow: inset 2px 0 var(--accent);
+}
+.sourcePane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #171816;
+}
+.fileBar {
+  justify-content: flex-start;
+  gap: 0;
+  background: #20211f;
+}
+.fileBar button {
+  position: relative;
+  padding: 0 20px;
+  border-right: 1px solid var(--edge);
+  height: 100%;
+  color: var(--quiet);
+}
+.fileBar button[aria-pressed="true"] {
+  box-shadow: inset 0 2px var(--accent);
+  color: #fff;
+  background: #171816;
+}
+.sourcePath {
+  padding: 14px 20px;
+  color: var(--quiet);
+  font-size: 11px;
+}
+.sourceBox {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  font:
+    clamp(14px, 1.05vw, 18px)/clamp(20px, calc((100svh - 453px) / 19), 1.65em)
+      Consolas,
+    "Liberation Mono",
+    monospace;
+  letter-spacing: 0;
+}
+.sourceBox pre,
+.lineCount,
+.sourceBox textarea {
+  position: absolute;
+  inset: 0 0 0 48px;
+  padding: 7px 12px;
+  border: 0;
+  margin: 0;
+  white-space: pre;
+  font: inherit;
+  letter-spacing: 0;
+  overflow: hidden;
+  tab-size: 4;
+  text-align: left;
+  font-variant-ligatures: none;
+  scrollbar-width: thin;
+  scrollbar-color: #66685f #22231f;
+}
+.sourceBox .lineCount {
+  inset: 0 auto 0 0;
+  width: 48px;
+  color: #9a9b92;
+  text-align: right;
+  border-right: 1px solid #34352f;
+}
+.sourceBox textarea {
+  resize: none;
+  overflow: auto;
+  color: transparent;
+  caret-color: white;
+  background: none;
+  width: calc(100% - 48px);
+  height: 100%;
+  border-radius: 0;
+}
+.sourceBox textarea::selection {
+  background: #f691533f;
+  color: transparent;
+}
+.fieldNotes .sourceBox textarea:focus-visible {
+  outline: 1px solid #bd8053;
+  outline-offset: -1px;
+}
+.sourceBox .call {
+  color: #ff9b66;
+}
+.sourceBox .remark {
+  color: #a1aa9b;
+}
+.sourceBox .literal {
+  color: #bade92;
+}
+.runRow {
+  border-top: 1px solid var(--edge);
+  padding: 14px 21px;
+  justify-content: flex-start;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.runRow button:first-child {
+  background: #ff854c;
+  color: #171816;
+  border-radius: 5px;
+  font-weight: bold;
+  padding: 10px 18px;
+  text-transform: uppercase;
+  min-height: 41px;
+}
+.runRow button:first-child:disabled {
+  cursor: wait;
+}
+.fieldNotes .runRow button:first-child:hover {
+  color: #111;
+  background: #ffaa77;
+}
+.runRow .resetLab {
+  margin-left: auto;
+  font-size: 13px;
+  color: #f2f0e7;
+}
+.printout {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: clamp(18px, 2.2vw, 42px);
+  background: #242522;
+  border-left: 1px solid var(--edge);
+}
+.reportState {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d2d2c9;
+}
+.reportState:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #bada93;
+  border-radius: 100%;
+}
+.printout[aria-busy="true"] .reportState:before {
+  background: var(--accent);
+}
+.reportTitle {
+  padding: 14px 0 7px;
+}
+.reportTitle button {
+  color: #deddd5;
+  border-bottom: 1px dotted #adaca4;
+}
+.reportNumber {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  line-height: 1.2;
+}
+.reportNumber strong {
+  font: 500 clamp(54px, 5.2vw, 94px)/0.98 Space;
+  letter-spacing: -0.075em;
+}
+.chartRead {
+  margin-top: 30px;
+  color: #c8c8bc;
+  font-size: 12px;
+}
+.labGraph {
+  display: flex;
+  position: relative;
+  gap: 3px;
+  height: clamp(82px, 12svh, 190px);
+  margin: 13px 0 38px;
+  background: transparent;
+}
+.labGraph button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+.labGraph button i {
+  width: 72%;
+  transform-origin: bottom;
+  background: #a3a69c;
+  transition: background-color 0.18s;
+}
+.labGraph button.chosen i {
+  background: var(--accent);
+}
+.labGraph button span {
+  position: absolute;
+  top: calc(100% + 5px);
+  font:
+    11px/1.3 Consolas,
+    monospace;
+  color: #dfded5;
+}
+.labGraph:has(button:nth-child(10)) button:nth-child(even) span {
+  display: none;
+}
+.printout dl {
+  margin: 0 0 14px;
+}
+.printout dl div,
+.checks li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #51524d;
+  font-size: 13px;
+}
+.printout dt {
+  text-transform: capitalize;
+  color: #cfcfc6;
+}
+.printout dd {
+  margin: 0;
+}
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+.checks li {
+  align-items: center;
+  border: none;
+  gap: 7px;
+  color: #efeee6;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.checks li span {
+  margin-left: auto;
+}
+.checks svg {
+  color: #bada93;
+}
+.checks svg.lucide-x {
+  color: #ff985e;
+}
+.exports {
+  margin-top: auto;
+  padding: 15px 0;
+  border-top: 1px solid var(--edge);
+  flex-wrap: wrap;
+}
+.exports a {
+  gap: 5px;
+}
+.fieldNotes .printout p {
+  margin-top: 24px;
+  color: #ffb98f;
+  font:
+    17px/1.5 Arial,
+    sans-serif;
+}
+.tableScroll {
+  overflow: auto;
+  max-height: 410px;
+  margin: 10px 0 22px;
+}
+.tableScroll table {
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+}
+.tableScroll :is(td, th) {
+  padding: 8px 7px;
+  border-bottom: 1px solid var(--edge);
+}
+.tableScroll th {
+  font-weight: 400;
+  color: #c8c7bc;
+}
+.tableScroll .chosen {
+  background: #38362d;
+  color: #ffaa72;
+}
+.labTerminal {
+  min-height: 120px;
+  background: #1b1c19;
+  border-top: 1px solid var(--edge);
+  padding: 14px 2.1vw;
+  font-size: 13px;
+}
+.labTerminal > div:first-child {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.logLine {
+  color: #b3b4a9;
+  line-height: 1.5;
+}
+.logLine:nth-child(2) {
+  color: white;
+}
+.logLine span {
+  color: var(--accent);
+  margin-right: 10px;
+}
+.labStatus {
+  padding: 9px 2.1vw;
+  background: #ede9de;
+  color: #21231f;
+  font-size: 11px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes graphBar {
+    from {
+      transform: scaleY(0.02);
+    }
+  }
+  .labGraph i {
+    animation: graphBar 0.48s var(--spring) both;
+  }
+  .workstation.arrived .fileRail details,
+  .workstation.arrived .sourcePane,
+  .workstation.arrived .printout {
+    animation: arrive 0.52s var(--spring) both;
+  }
+  .workstation.arrived .fileRail details:nth-child(3) {
+    animation-delay: 0.06s;
+  }
+  .workstation.arrived .fileRail details:nth-child(4),
+  .workstation.arrived .sourcePane {
+    animation-delay: 0.12s;
+  }
+  .workstation.arrived .fileRail details:nth-child(5),
+  .workstation.arrived .printout {
+    animation-delay: 0.18s;
+  }
+  .reportNumber strong,
+  .logLine:nth-child(2) {
+    animation: arrive 0.36s var(--spring) both;
+  }
+}
+@media (max-width: 1160px) {
+  .windowBar {
+    padding-left: 20px;
+    padding-right: 175px;
+  }
+  .windowBar button {
+    font-size: 0;
+    gap: 0;
+  }
+  .workbench {
+    grid-template-columns: 198px minmax(0, 1fr) 295px;
+  }
+  .fileRail button {
+    padding-left: 15px;
+  }
+  .sourceBox {
+    font-size: 13px;
+  }
+  .runRow > span {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) 38%;
+    grid-template-rows: auto 1fr;
+  }
+  .fileRail {
+    display: none;
+  }
+  .fileSelect {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    grid-column: 1/-1;
+    border-bottom: 1px solid var(--edge);
+  }
+  .fileSelect select {
+    color: #f4f3ee;
+    background: #30312d;
+    border: 1px solid #686961;
+    padding: 9px 10px;
+    min-width: 48%;
+    font:
+      14px Consolas,
+      monospace;
+    border-radius: 5px;
+  }
+  .windowBar {
+    padding: 18px 150px 18px 20px;
+  }
+}
+@media (max-width: 900px) {
+  .windowBar {
+    min-height: 84px;
+    padding-right: 235px;
+  }
+}
+@media (max-width: 780px) {
+  .fieldNotes .labIntro {
+    padding-bottom: 46px;
+  }
+  .workbench {
+    display: block;
+  }
+  .windowBar {
+    padding: 16px 17px;
+    align-items: flex-end;
+    min-height: 115px;
+  }
+  .windowBar button {
+    font-size: 11px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+  .fileSelect {
+    padding: 10px 14px;
+    gap: 10px;
+    font-size: 11px;
+  }
+  .fileSelect select {
+    min-width: 0;
+    max-width: 68%;
+    font-size: 14px;
+  }
+  .fileBar button {
+    padding: 0 12px;
+  }
+  .sourceBox {
+    line-height: 20px;
+    min-height: 406px;
+    grid-template-columns: 36px 1fr;
+  }
+  .sourceBox textarea,
+  .sourceBox pre {
+    left: 36px;
+    padding: 7px 9px;
+  }
+  .sourceBox .lineCount {
+    width: 36px;
+    padding-inline: 7px;
+  }
+  .sourceBox textarea {
+    width: calc(100% - 36px);
+  }
+  .printout {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+    padding-inline: 21px;
+  }
+  .exports {
+    margin-top: 12px;
+  }
+  .labTerminal {
+    padding: 16px 18px;
+    min-height: 100px;
+  }
+  .labStatus {
+    padding-inline: 18px;
+  }
+  .labStatus span:last-child {
+    display: none;
+  }
+  .workstation:fullscreen .windowBar {
+    padding: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .windowBar button {
+    font-size: 0;
+    gap: 0;
+  }
+  .sourceBox {
+    font-size: 12px;
+  }
+  .fileSelect label {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 850px) {
+  .labTerminal {
+    min-height: 82px;
+    padding-block: 5px;
+    font-size: 12px;
+  }
+  .labTerminal > div:first-child {
+    margin-bottom: 3px;
+  }
+  .fieldNotes .fileRail details {
+    margin-top: 7px;
+  }
+  .fileRail button {
+    min-height: 30px;
+    padding-block: 5px;
+  }
+  .chartRead {
+    margin-top: 20px;
+  }
+  .labGraph {
+    height: 80px;
+  }
+  .reportTitle {
+    padding-top: 6px;
+  }
+  .printout dl {
+    margin-bottom: 6px;
+  }
+  .printout dl div,
+  .checks li {
+    padding-block: 6px;
+  }
+  .exports {
+    padding-block: 10px;
+  }
+  .fileBar,
+  .filesTitle,
+  .reportState {
+    height: 42px;
+  }
+  .sourcePath {
+    padding-block: 9px;
+  }
+  .runRow {
+    padding: 10px 16px;
+  }
+}
+@media (min-width: 901px) and (max-width: 985px) {
+  .windowBar {
+    padding: 92px 19px 9px;
+  }
+  .windowBar button {
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+#code {
+  padding-bottom: clamp(50px, 6vw, 110px);
+}
+.workFrame {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+.workFrame .workstation:not(:fullscreen) {
+  transform: scale(var(--lab-scale, 1));
+  border-radius: var(--lab-radius, 0);
+  transform-origin: center;
+}
+.fieldNotes .workstation :is(.reportTitle button, .resetLab, .exports a) {
+  border: 1px solid #62645e;
+  padding: 7px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.workstation .exports {
+  gap: 6px;
+}
+.workstation .exports a {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.workstation .fileBar button,
+.workstation .fileRail button {
+  white-space: nowrap;
+}
+.workstation textarea {
+  overscroll-behavior-inline: contain;
+}
+@media (max-width: 1150px) {
+  .workstation .exports a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) {
+  #code {
+    padding-bottom: 78px;
+  }
+  .workstation .fileSelect {
+    padding: 18px 24px;
+  }
+  .workstation .runRow {
+    padding: 16px 19px;
+  }
+  .workstation .labTerminal {
+    padding: 20px 24px 27px;
+  }
+  .workstation .labStatus {
+    padding: 14px 24px;
+  }
+  .workstation .exports {
+    padding-block: 18px;
+    gap: 10px;
+  }
+  .workstation .exports a {
+    padding: 9px;
+    min-height: 40px;
+  }
+  .workstation .printout {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .workstation:not(:fullscreen) .windowBar {
+    min-height: 160px;
+    align-items: flex-end;
+    padding: 96px 23px 18px;
+  }
+  .workstation .windowBar button {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .workstation .fileSelect select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .workstation .fileSelect {
+    padding: 16px 20px;
+  }
+  .workstation .fileBar button {
+    min-height: 46px;
+  }
+  .workstation .runRow button {
+    min-height: 44px;
+  }
+  .workstation .labStatus {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+}
+@media (max-width: 780px) {
+  .workstation .windowBar span {
+    font-size: 12px;
+  }
+  .workstation .fileBar {
+    height: 54px;
+  }
+  .workstation .sourcePath {
+    padding-block: 19px;
+  }
+  .workstation .printout {
+    padding: 10px 21px 18px;
+    scroll-margin-top: 102px;
+  }
+  .workstation .runRow {
+    padding: 19px 21px 22px;
+  }
+  .workstation .labTerminal {
+    padding: 24px 21px 30px;
+  }
+  .workstation .logLine {
+    line-height: 1.55;
+    margin-top: 10px;
+    text-wrap: pretty;
+  }
+  .workstation .exports a {
+    min-width: 0;
+    justify-content: center;
+    flex: 1;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .workstation .labStatus {
+    padding-inline: 21px;
+  }
+  .workstation .sourceBox {
+    font-size: 14px;
+    line-height: 21px;
+    min-height: 424px;
+  }
+  .workstation .labGraph {
+    margin-bottom: 45px;
+  }
+  .workstation .checks li {
+    padding-block: 10px;
+  }
+  .workstation .reportTitle button {
+    min-height: 39px;
+  }
+}
+@media (max-width: 400px) {
+  .workstation .fileSelect,
+  .workstation:not(:fullscreen) .windowBar,
+  .workstation .labTerminal,
+  .workstation .labStatus,
+  .workstation .printout,
+  .workstation .runRow {
+    padding-inline: 16px;
+  }
+  .workstation .windowBar span {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .workstation .windowBar button {
+    font-size: 10px;
+    padding-inline: 7px;
+  }
+  .workstation .exports a {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .workstation .sourceBox {
+    font-size: 13px;
+  }
+}
+@media (max-width: 350px) {
+  .workstation .sourceBox {
+    font-size: 12px;
+  }
+  .workstation .windowBar button {
+    min-width: 34px;
+    justify-content: center;
+    gap: 4px;
+  }
+}
+/* Keep the highlighted code and the native caret aligned during iOS focus. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 900px) {
+    .workstation .sourceBox:focus-within {
+      font-size: 16px;
+    }
+    .workstation .fileSelect select {
+      font-size: 16px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workFrame .workstation {
+    transform: none !important;
+  }
+}

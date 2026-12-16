@@ -49,7 +49,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright"),
       [0, 40],
       [2, 10],
     ]) {
-      await p.locator(`.fixTabs [data-id="${i}"]`).click();
+      await p.locator(".chapterPick select").selectOption(String(i));
       await click(".toggle button:last-child");
       assert.equal(+(await p.locator(".meter strong").innerText()), after);
       const control = p.locator("#test-value");
@@ -76,7 +76,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright"),
         ["South Korea", "Cambodia", "Japan"][i],
       );
     }
-    assert.equal(await p.locator(".bento .tile").count(), 5);
+    for (let i = 0; i < 4; i++) await p.locator(".entry button").nth(i).click();
     console.log(
       "Results, sliders, project groups, career map, community passed",
     );

@@ -2,7 +2,11 @@ import { contrast, generator } from "./experiments";
 const tau = 2 * Math.PI;
 // Orthographic product illustration. Every layer shares the same projected axis.
 // Light controls both the brushed finish and the contrast of the witness mark.
-export function rotor(c: CanvasRenderingContext2D, angle: number) {
+export function rotor(
+  c: CanvasRenderingContext2D,
+  angle: number,
+  annotate = true,
+) {
   const random = generator(89);
   c.save();
   c.setTransform(c.canvas.width / 720, 0, 0, c.canvas.height / 540, 0, 0);
@@ -205,6 +209,10 @@ export function rotor(c: CanvasRenderingContext2D, angle: number) {
     c.restore();
   }
   c.restore();
+  if (!annotate) {
+    c.restore();
+    return;
+  }
   const strength = contrast(angle);
   c.globalAlpha = strength;
   c.lineCap = "round";

@@ -9,8 +9,6 @@ const person = {
   "@id": host + "#kim-theara",
   name: "Kim Theara",
   url: host,
-  image: host + "kim-theara.png",
-  jobTitle: "Computer vision & machine learning",
   worksFor: { "@type": "Organization", name: "INTELLIZ Corp." },
   knowsAbout: [
     "Computer vision",

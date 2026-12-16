@@ -1,201 +1,259 @@
-/* Opening screen: the camera finds the name, locks focus, then the page lifts in. */
+/* One small cloud texture at three depths. Only the exit travels through the clouds. */
 #arrival:not([hidden]) {
-  --spark: #f0683f;
+  --cloud: url("./sky-cloud.webp?inline");
+  --bank: max(96vw, 105vh);
+  --leave: 1.36s;
+  --takeoff: 1s;
+  --ascent: cubic-bezier(0.48, 0.02, 0.36, 1);
+  display: grid;
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
+  isolation: isolate;
   overflow: hidden;
-  background: #1b1815;
-  color: #faf9f5;
-  font-family: Space, Arial, sans-serif;
+  place-items: center;
+}
+#arrival::before,
+#arrival .horizon,
+#arrival .drift,
+#arrival .mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 #arrival::before {
   content: "";
-  position: absolute;
-  inset: 0;
   background:
-    radial-gradient(ellipse 62% 58% at 50% 50%, transparent, #1b1815 78%),
-    radial-gradient(#faf9f526 1px, transparent 1.3px) 0 0 / 28px 28px;
+    radial-gradient(
+      ellipse 38% 50% at 77% 59%,
+      #fff5df 0%,
+      #ffe3c177 46%,
+      transparent 90%
+    ),
+    linear-gradient(165deg, #659fcf, #bad9ec 42%, #ffead7 76%, #faf9f5);
 }
-#arrival .lens {
+#arrival .horizon {
+  background: var(--cloud) 34% 98% / max(90vw, 90vh) auto no-repeat;
+  transform: translateY(24%) scale(0.95);
+  opacity: 0.65;
+}
+#arrival .flightPath {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  width: clamp(620px, 78vw, 1160px);
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+#arrival .flightTrail {
+  stroke: #0f2232;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.9;
+  stroke-dasharray: 2.5 12.5;
+  stroke-linecap: round;
+  animation: breeze 1.6s linear infinite;
+}
+#arrival .nextLeg {
+  clip-path: inset(-6px 100% -6px 0);
+}
+#arrival .paperPlane {
+  filter: drop-shadow(-2px 6px 5px #42596938);
+  animation: glide 2.6s ease-in-out infinite alternate;
+}
+#arrival .drift::before,
+#arrival .drift::after {
+  content: "";
+  position: absolute;
+  width: var(--bank);
+  aspect-ratio: 2;
+  background: var(--cloud) center / contain no-repeat;
+}
+#arrival .drift::before {
+  right: 44%;
+  top: 24%;
+  transform: scale(0.85);
+}
+#arrival .drift::after {
+  left: 39%;
+  top: 38%;
+  transform: scale(-0.96, 0.96);
+}
+#arrival .arrivalName {
   position: relative;
-  width: min(86vw, 760px);
+  margin-bottom: 20svh;
+  text-align: center;
+  color: #171614;
+  font:
+    620 clamp(34px, 4.2vw, 64px)/1.1 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  z-index: 1;
 }
-#arrival .focusBox {
-  position: relative;
-  padding: clamp(20px, 4vw, 44px) clamp(14px, 3.4vw, 44px);
+#arrival .arrivalName span {
+  color: #ac3c1c;
 }
-#arrival .corner {
-  position: absolute;
-  width: clamp(14px, 2.4vw, 26px);
-  aspect-ratio: 1;
-  border: 2px solid var(--spark);
-  animation: arrivalLock 0.7s 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
-}
-#arrival .corner:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-right: 0;
-  border-bottom: 0;
-  --x: -30px;
-  --y: -30px;
-}
-#arrival .corner:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-left: 0;
-  border-bottom: 0;
-  --x: 30px;
-  --y: -30px;
-}
-#arrival .corner:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-right: 0;
-  border-top: 0;
-  --x: -30px;
-  --y: 30px;
-}
-#arrival .corner:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-left: 0;
-  border-top: 0;
-  --x: 30px;
-  --y: 30px;
-}
-#arrival .word {
-  display: flex;
-  justify-content: center;
-  gap: 0.24em;
-  overflow: hidden;
-  padding-block: 0.06em;
-  font-weight: 600;
-  font-size: clamp(38px, 10.4vw, 104px);
-  line-height: 1.02;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-#arrival .word span {
+#arrival small {
   display: block;
-  animation: arrivalRise 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  margin-top: 13px;
+  font:
+    400 14px/1.4 Arial,
+    sans-serif;
+  color: #313333;
+  letter-spacing: -0.012em;
 }
-#arrival .word span + span {
-  animation-delay: 0.09s;
-}
-#arrival .word em {
-  font-style: normal;
-  color: var(--spark);
-}
-#arrival .sweep {
+#arrival small span {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  background: var(--spark);
-  box-shadow: 0 0 14px 2px #f0683f80;
-  animation: arrivalSweep 1s 0.42s cubic-bezier(0.6, 0, 0.3, 1) both;
+  margin: 11px 0 0 2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: waiting 1.2s steps(1) infinite;
 }
-#arrival .chip {
-  position: absolute;
-  left: 0;
-  bottom: 100%;
-  margin-bottom: 10px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--spark);
-  color: #1b1815;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  animation: arrivalPop 0.35s 1.12s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
-}
-#arrival .readout {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: clamp(16px, 2.4vw, 24px);
-  color: #faf9f5a8;
-  font-size: clamp(12px, 1.1vw, 14px);
-  letter-spacing: 0.01em;
-  font-variant-numeric: tabular-nums;
-  animation: arrivalGrid 0.6s 0.25s both;
-}
-#arrival .meterLine {
-  height: 1px;
-  margin-top: 10px;
-  background: #faf9f52e;
-}
-#arrival .meterLine span {
-  display: block;
-  height: 100%;
-  background: var(--spark);
-  transform-origin: left;
-  animation: arrivalFill 1.4s cubic-bezier(0.5, 0, 0.2, 1) both;
+#arrival .mist {
+  opacity: 0;
+  background: radial-gradient(ellipse, #fffef8, #fff5eb99);
 }
 #arrival.clear {
-  animation: arrivalLift 0.85s cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation: arrive var(--leave) ease-in-out both;
 }
-#arrival.clear .lens {
-  animation: arrivalLeave 0.55s ease-in both;
+#arrival.clear .arrivalName {
+  animation: liftName 0.62s ease both;
 }
-@keyframes arrivalGrid {
-  from {
-    opacity: 0;
+#arrival.clear .departure {
+  animation: takeoff var(--takeoff) cubic-bezier(0.48, 0.02, 0.58, 1) both;
+}
+#arrival.clear .nextLeg {
+  animation: trail var(--takeoff) cubic-bezier(0.48, 0.02, 0.58, 1) both;
+}
+#arrival.clear .flightPath {
+  animation: dissolve var(--takeoff) ease both;
+}
+#arrival.clear .horizon {
+  animation: descendFar var(--leave) var(--ascent) both;
+}
+#arrival.clear .drift::before {
+  animation: descendLeft var(--leave) var(--ascent) both;
+}
+#arrival.clear .drift::after {
+  animation: descendRight var(--leave) var(--ascent) both;
+}
+#arrival.clear .mist {
+  animation: enterMist var(--leave) ease both;
+}
+@keyframes breeze {
+  to {
+    stroke-dashoffset: -15;
   }
 }
-@keyframes arrivalLock {
-  from {
-    opacity: 0;
-    transform: translate(var(--x), var(--y));
+@keyframes glide {
+  to {
+    transform: translate(3px, -6px) rotate(5deg);
   }
 }
-@keyframes arrivalRise {
-  from {
-    transform: translateY(108%);
-  }
-}
-@keyframes arrivalSweep {
+@keyframes waiting {
   0% {
-    left: 0;
-    opacity: 0;
+    box-shadow: none;
   }
-  12%,
-  88% {
+  33% {
+    box-shadow: 5px 0;
+  }
+  66% {
+    box-shadow:
+      5px 0,
+      10px 0;
+  }
+}
+@keyframes takeoff {
+  to {
+    transform: translateX(var(--distance, 620px));
+  }
+}
+@keyframes trail {
+  to {
+    clip-path: inset(-6px var(--clip, 0px) -6px 0);
+  }
+}
+@keyframes dissolve {
+  0%,
+  48% {
     opacity: 1;
   }
   100% {
-    left: 100%;
     opacity: 0;
   }
 }
-@keyframes arrivalPop {
-  from {
+@keyframes liftName {
+  0%,
+  44% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
     opacity: 0;
-    transform: translateY(6px) scale(0.9);
+    transform: translateY(-5svh);
   }
 }
-@keyframes arrivalFill {
+@keyframes descendFar {
   from {
-    transform: scaleX(0);
-  }
-}
-@keyframes arrivalLift {
-  from {
-    clip-path: inset(0);
+    transform: translateY(24%) scale(0.95);
+    opacity: 0.65;
   }
   to {
-    clip-path: inset(0 0 100% 0);
+    transform: translateY(-24%) scale(1.68);
+    opacity: 1;
   }
 }
-@keyframes arrivalLeave {
+@keyframes descendLeft {
+  from {
+    transform: scale(0.85);
+  }
   to {
+    transform: translate3d(-37%, -73%, 0) scale(2.25);
+  }
+}
+@keyframes descendRight {
+  from {
+    transform: scale(-0.96, 0.96);
+  }
+  to {
+    transform: translate3d(34%, -83%, 0) scale(-2.3, 2.3);
+  }
+}
+@keyframes enterMist {
+  0%,
+  23% {
     opacity: 0;
-    transform: translateY(-46px);
+  }
+  65% {
+    opacity: 0.63;
+  }
+  100% {
+    opacity: 0.23;
+  }
+}
+@keyframes arrive {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 660px) {
+  #arrival {
+    --distance: 310px;
+    --clip: 310px;
+  }
+}
+@media (max-height: 500px) {
+  #arrival .flightPath {
+    width: min(80vw, 150vh);
   }
 }
 @media (prefers-reduced-motion: reduce) {

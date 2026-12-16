@@ -1,0 +1,814 @@
+/* Keep the menu compact on arrival, then put every destination within a swipe. */
+.folioHead .byline {
+  transition:
+    opacity 0.22s ease,
+    translate 0.25s var(--spring);
+}
+.folioHead:is(.docked, .menuOpen) .byline {
+  opacity: 0;
+  translate: 0 -8px;
+  visibility: hidden;
+}
+.navigator .greeting {
+  height: 27px;
+  font:
+    13px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.greeting .motionToggle {
+  height: 100%;
+  width: 32px;
+}
+.navigator .moreSections {
+  display: none;
+}
+.greeting > div {
+  margin-inline: 3px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9px,
+    #000 calc(100% - 12px),
+    transparent
+  );
+}
+.greeting span {
+  flex: none;
+  will-change: transform;
+}
+.casePicker,
+.testPaper .toggle,
+.study .compare,
+.photoBook > div,
+.navigator #contents {
+  scrollbar-width: none;
+}
+.casePicker::-webkit-scrollbar,
+.testPaper .toggle::-webkit-scrollbar,
+.photoBook > div::-webkit-scrollbar,
+.navigator #contents::-webkit-scrollbar {
+  display: none;
+}
+.fieldNotes
+  :is(
+    .casePicker button,
+    .toggle button,
+    .inkLink,
+    .labJump,
+    .navigator a,
+    .colophon a,
+    .jobNote a,
+    .noteLink > .rollGroup
+  ),
+.study :is(.compare button, header a, .upload button, .csv) {
+  white-space: nowrap;
+}
+.fieldNotes :is(.casePicker button, .quotePick button) {
+  border: 1px solid #c9c6bc;
+  min-height: 42px;
+}
+.casePicker button[aria-pressed="true"],
+.quotePick button[aria-pressed="true"] {
+  border-color: var(--carbon);
+}
+.fieldNotes .casePicker {
+  gap: 7px;
+}
+.fieldNotes .inkLink,
+.fieldNotes .labJump,
+.study .under,
+.study .upload button,
+.study .simTop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #c6c4b9;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 42px;
+  font: var(--mono);
+  text-decoration: none;
+  letter-spacing: 0;
+}
+.fieldNotes .inkLink:hover,
+.fieldNotes .labJump:hover,
+.study .under:hover,
+.study .upload button:hover {
+  border-color: #848076;
+}
+#experience .inkLink {
+  border-color: #777771;
+}
+.fieldNotes .toggle {
+  width: 100%;
+  gap: 8px;
+}
+.fieldNotes .toggle button {
+  padding: 10px 13px;
+  border-radius: 5px;
+  border: 1px solid #c8c6bd;
+  font-size: 14px;
+}
+.fieldNotes .toggle button[aria-pressed="true"] {
+  color: white;
+  background: #292926;
+  border-color: #292926;
+}
+.fieldNotes :is(.toggle, .casePicker),
+.study .compare {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.fieldNotes :is(.toggle, .casePicker) button {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+}
+.fieldNotes :is(.toggle, .casePicker) button:focus-visible,
+.navigator #contents a:focus-visible,
+.photoBook a:focus-visible {
+  outline-offset: -3px;
+}
+.fieldNotes .trialControl button {
+  border: 1px solid #c8c5bd;
+  padding: 7px 11px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.fieldNotes .lessons li {
+  padding-left: 19px;
+}
+.lessons li:before {
+  content: "";
+  position: absolute;
+  top: 0.59em;
+  left: 1px;
+  width: 6px;
+  height: 6px;
+  background: #6a6963;
+}
+.atlas {
+  position: relative;
+}
+.atlas svg {
+  display: block;
+}
+.routeMap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.routeMap .atlas {
+  width: 100%;
+}
+.routeMap .ticket {
+  width: min(88%, 440px);
+  display: grid;
+  grid-template-columns: 1fr 24%;
+  position: relative;
+  overflow: hidden;
+  background: #f2efe6;
+  border-radius: 8px;
+  color: var(--carbon);
+  box-shadow: 0 10px 26px #0003;
+  text-align: left;
+  mask:
+    radial-gradient(circle at 76% 0, transparent 7px, #000 8px) top/100% 51%
+      no-repeat,
+    radial-gradient(circle at 76% 100%, transparent 7px, #000 8px) bottom/100%
+      51% no-repeat;
+}
+.ticketMain {
+  padding: 18px 20px;
+  min-width: 0;
+}
+.ticket .issue {
+  font:
+    11px/1.3 Consolas,
+    monospace;
+  color: #56554f;
+  text-transform: uppercase;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  letter-spacing: 0;
+}
+.ticket .issue span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ticket .issue span:first-child:before {
+  content: "";
+  display: block;
+  background: #c84a13;
+  width: 6px;
+  height: 6px;
+}
+.ticketMain strong {
+  display: block;
+  margin: 14px 0 4px;
+  font: 570 clamp(25px, 2vw, 34px)/1 Space;
+  letter-spacing: -0.055em;
+}
+.ticketMain > span {
+  font-size: 15px;
+  color: #56544d;
+}
+.stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  border-left: 1px dashed #9b998f;
+  background: #e7e3d8;
+}
+.stub b {
+  font:
+    600 clamp(22px, 1.9vw, 32px)/1 Consolas,
+    monospace;
+  letter-spacing: -0.025em;
+}
+.stub i {
+  display: block;
+  width: 62%;
+  height: 35px;
+  background: repeating-linear-gradient(
+    90deg,
+    #20201e 0 1px,
+    transparent 1px 3px,
+    #20201e 3px 6px,
+    transparent 6px 7px,
+    #20201e 7px 9px,
+    transparent 9px 12px,
+    #20201e 12px 13px,
+    transparent 13px 15px
+  );
+}
+.tripLine {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sonar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .routeMap.arrived .tripLine {
+    animation: flyRoute 1.3s var(--spring) both;
+  }
+  .routeMap.arrived .sonar {
+    animation: pinRing 2.65s ease-out infinite;
+  }
+  .routeMap.arrived .ticket {
+    animation: issueTicket 0.62s 0.08s var(--spring) both;
+  }
+  .routeMap.arrived .stub i {
+    animation: stamp 0.65s 0.25s var(--spring) both;
+  }
+  .routeMap.arrived .ticketMain strong,
+  .routeMap.arrived .ticketMain > span {
+    animation: arrive 0.52s 0.18s var(--spring) both;
+  }
+  @keyframes flyRoute {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes pinRing {
+    0% {
+      transform: scale(0.7);
+      opacity: 1;
+    }
+    70%,
+    100% {
+      transform: scale(3.5);
+      opacity: 0;
+    }
+  }
+  @keyframes issueTicket {
+    from {
+      transform: translateY(22px) scale(0.97);
+      clip-path: inset(0 0 96%);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      clip-path: inset(0);
+      opacity: 1;
+    }
+  }
+  @keyframes stamp {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+.lastPage .pageWidth .mailRow {
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.lastPage .mailRow button {
+  min-width: 42px;
+  height: 42px;
+  position: relative;
+  justify-content: center;
+  border: 1px solid #75746e;
+  border-radius: 6px;
+  padding: 0;
+  gap: 0;
+}
+.lastPage .mailRow button span {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  white-space: nowrap;
+  transform: none;
+}
+.lastPage .pageWidth .colophon {
+  gap: 10px;
+  align-items: center;
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.colophon > a {
+  border: 1px solid #666660;
+  justify-content: center;
+  border-radius: 6px;
+  min-height: 42px;
+  padding: 8px 13px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.colophon > span {
+  margin-right: 20px;
+}
+.fieldNotes p,
+.study p,
+.lessons li {
+  text-wrap: pretty;
+}
+@media (max-width: 1150px) {
+  .routeMap .ticket {
+    width: 100%;
+  }
+  .ticketMain {
+    padding: 16px;
+  }
+  .ticket .issue {
+    font-size: 10px;
+  }
+  .fieldNotes .toggle button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .fieldNotes .chapterHead {
+    flex-wrap: wrap;
+  }
+  .fieldNotes .jobNote .inkLink {
+    margin-right: 7px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .folioHead .readerMap {
+    display: none;
+  }
+  .fieldNotes .navigator {
+    background: #1e1e1d;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator {
+    position: fixed;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: clamp(9px, 2vw, 18px);
+    right: clamp(9px, 2vw, 18px);
+    width: auto;
+    max-width: none;
+    padding: 6px 8px;
+    transform: none;
+  }
+  .folioHead.docked .bookMenu {
+    display: none;
+  }
+  .folioHead.menuOpen .bookMenu {
+    display: flex;
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    right: 8px;
+    padding: 10px;
+    justify-content: center;
+    background: #30302f;
+    width: 39px;
+    height: 39px;
+  }
+  .folioHead.menuOpen .bookMenu .rollGroup {
+    display: none;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator #contents {
+    position: static;
+    inset: auto;
+    transform: none;
+    margin-block: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    width: auto;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  .folioHead.menuOpen .navigator #contents {
+    margin-right: 44px;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator #contents a {
+    flex: 0 0 auto;
+    padding: 12px clamp(12px, 2.2vw, 22px);
+    font-size: 12px;
+    scroll-snap-align: center;
+    min-height: 40px;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator .greeting {
+    display: flex;
+    height: 28px;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  .folioHead .byline,
+  .folioHead:not(.docked, .menuOpen) .navigator {
+    top: calc(18px + env(safe-area-inset-top, 0px));
+  }
+  .folioHead .byline {
+    top: calc(28px + env(safe-area-inset-top, 0px));
+  }
+  .bookChapter {
+    padding-block: calc(120px + env(safe-area-inset-top, 0px)) 84px;
+  }
+  .fieldNotes .lastPage {
+    padding-top: 120px;
+  }
+  .routeMap,
+  .testPaper,
+  .photoBook,
+  .trialControl,
+  .noteLink,
+  .lessons details,
+  .workstation :is(textarea, .fileSelect, .reportState),
+  .places > div {
+    scroll-margin-top: 108px;
+  }
+  .testPaper .boxRun {
+    gap: 4px;
+  }
+  .fieldNotes .casePicker button {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .fieldNotes .toggle button {
+    font-size: 13px;
+  }
+  .fieldNotes .jobNote .inkLink {
+    margin-right: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .fieldNotes {
+    --gutter: clamp(20px, 5.9vw, 44px);
+  }
+  .fieldNotes .chapterHead .label {
+    margin-bottom: 20px;
+  }
+  .fieldNotes .chapterHead {
+    margin-bottom: 34px;
+    padding-bottom: 18px;
+  }
+  .fieldNotes .studentCount {
+    display: flex;
+    gap: clamp(17px, 5vw, 36px);
+    align-items: center;
+    max-width: 510px;
+    margin: 34px 0 4px;
+    border-block: 1px solid var(--divider);
+    padding: 24px 0;
+  }
+  .fieldNotes .studentCount .students {
+    margin: 0;
+    font-size: clamp(61px, 15vw, 99px);
+    flex: none;
+    line-height: 1;
+    min-width: 2.07em;
+  }
+  .fieldNotes .studentCount .label {
+    font: 500 clamp(16px, 3.5vw, 21px)/1.24 Space;
+    letter-spacing: -0.035em;
+    text-transform: none;
+    margin: 0;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  .studentCount .students > span:last-child {
+    margin-left: 0.03em;
+  }
+  .fieldNotes #community .twoPages {
+    gap: 20px;
+  }
+  .fieldNotes .lessons details:first-child {
+    border-top: 0;
+  }
+  .fieldNotes .lessons details[open] {
+    padding-bottom: 30px;
+  }
+  .fieldNotes .lessons li + li {
+    margin-top: 17px;
+  }
+  .fieldNotes .photos {
+    max-width: 100%;
+  }
+  .fieldNotes #experience .twoPages {
+    gap: 28px;
+  }
+  .routeMap {
+    width: min(100%, 440px);
+    margin: 0 auto;
+  }
+  .routeMap .atlas {
+    max-width: 390px;
+  }
+  .routeMap .ticket {
+    width: 100%;
+    max-width: 390px;
+  }
+  .fieldNotes .places {
+    margin-top: 32px;
+  }
+  .fieldNotes .jobNote p {
+    font-size: 16px;
+  }
+  .fieldNotes #experience .places button {
+    padding-block: 17px;
+  }
+  .fieldNotes #experience .jobNote {
+    margin-bottom: 23px;
+  }
+  #writing blockquote {
+    font-size: clamp(21px, 4.3vw, 27px);
+    min-height: 10em;
+    line-height: 1.35;
+    margin-block: 26px;
+  }
+  #writing aside {
+    padding: clamp(19px, 5.5vw, 36px);
+  }
+  .lastPage .pageWidth > div > a:first-child {
+    font-size: clamp(19px, 5.4vw, 30px);
+  }
+  .lastPage .pageWidth .colophon {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-top: 76px;
+    padding-top: 26px;
+  }
+  .lastPage .colophon span {
+    width: auto;
+  }
+  .lastPage .colophon > span {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 18px 0 0;
+    color: #c6c4bc;
+  }
+  .lastPage .colophon > a {
+    margin: 0;
+    gap: 5px;
+    padding: 10px;
+    min-height: 44px;
+    text-transform: none;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    letter-spacing: -0.015em;
+  }
+  .lastPage .pageWidth > div {
+    flex-wrap: nowrap;
+  }
+  .lastPage .pageWidth > .mailRow {
+    justify-content: space-between;
+    max-width: 415px;
+    gap: 9px;
+  }
+  .lastPage .pageWidth .mailRow button span {
+    transform: none;
+    right: 0;
+    white-space: nowrap;
+  }
+  .wordTexture {
+    opacity: 0.13;
+  }
+  .study .next {
+    row-gap: 10px;
+  }
+}
+/* Snap to whole destinations. Keep the arrow reachable by touch and keyboard. */
+@media (max-width: 585px) {
+  .folioHead:is(.docked, .menuOpen) .navigator {
+    --slots: 5;
+    --close: 0px;
+  }
+  .folioHead.menuOpen .navigator {
+    --close: 44px;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator #contents {
+    gap: 0;
+    margin-right: calc(40px + var(--close));
+    scroll-snap-type: x mandatory;
+  }
+  .folioHead:is(.docked, .menuOpen) .navigator #contents a {
+    padding: 10px 0;
+    flex: 0 0 calc(100% / var(--slots));
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+  .folioHead .navigator #contents a svg {
+    display: none;
+  }
+  .folioHead:is(.docked, .menuOpen) .moreSections {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: calc(8px + var(--close));
+    top: 6px;
+    background: #30302e;
+    border-radius: 4px;
+    color: var(--stock);
+    height: 40px;
+    width: 36px;
+  }
+  .moreSections svg {
+    transition: transform 0.32s var(--spring);
+  }
+}
+@media (max-width: 462px) {
+  .folioHead:is(.docked, .menuOpen) .navigator {
+    --slots: 4;
+  }
+}
+@media (max-width: 400px) {
+  .folioHead.menuOpen .navigator {
+    --slots: 3;
+  }
+}
+@media (max-width: 357px) {
+  .folioHead.docked .navigator {
+    --slots: 3;
+  }
+  .fieldNotes .casePicker button {
+    padding-inline: 4px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 560px) {
+  .fieldNotes .casePicker,
+  .photoBook > div {
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    max-width: none;
+    scroll-padding-inline: 1px var(--gutter);
+  }
+  .fieldNotes .casePicker button {
+    font-size: clamp(11px, 2.9vw, 12px);
+    line-height: 1.3;
+    flex: none;
+    padding-inline: clamp(8px, 2.4vw, 13px);
+  }
+  .photoBook > div {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  .photoBook a {
+    flex: 0 0 min(71vw, 246px);
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .fieldNotes .casePicker {
+    gap: 5px;
+    padding-bottom: 6px;
+  }
+  .fieldNotes .testPaper {
+    padding: 20px 16px;
+  }
+  .fieldNotes .toggle button {
+    padding: 10px;
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .lastPage .pageWidth .colophon {
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lastPage .colophon > span {
+    grid-row: 3;
+    margin-top: 16px;
+  }
+  .lastPage .colophon a:last-child {
+    grid-column: 1/-1;
+  }
+  .fieldNotes .lastPage {
+    padding-bottom: 24px;
+  }
+  .lastPage .mailRow .rollMask {
+    line-height: 1.28;
+  }
+  .ticketMain {
+    padding: 15px 13px;
+  }
+  .ticket .issue {
+    font-size: 10px;
+  }
+  .ticket .ticketMain > span {
+    font-size: 14px;
+  }
+  .ticket .ticketMain strong {
+    font-size: 24px;
+  }
+  .fieldNotes .places button > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .noteLink {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+}
+@media (max-width: 365px) {
+  .ticket .issue {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .ticketMain {
+    padding: 14px 10px;
+  }
+  .fieldNotes .studentCount .students {
+    font-size: 56px;
+  }
+  .fieldNotes .studentCount .label {
+    font-size: 16px;
+  }
+  .fieldNotes .places button {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .fieldNotes .inkLink {
+    font-size: 11px;
+    padding-inline: 10px;
+  }
+  .fieldNotes .toggle button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .fieldNotes .testPaper {
+    padding-inline: 13px;
+  }
+  .fieldNotes .testPaper .boxRun > div {
+    font-size: 11px;
+  }
+  .fieldNotes .trialControl {
+    font-size: 14px;
+  }
+  .fieldNotes .lastPage .pageWidth .mailRow > a {
+    font-size: 18px;
+  }
+  .lastPage .mailRow button {
+    min-width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folioHead.docked .navigator {
+    animation: navArrive 0.28s var(--spring);
+  }
+  @keyframes navArrive {
+    from {
+      opacity: 0.6;
+      translate: 0 -5px;
+    }
+  }
+  .casePicker,
+  .photoBook > div {
+    scroll-behavior: smooth;
+  }
+}

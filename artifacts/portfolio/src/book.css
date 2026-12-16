@@ -1,0 +1,928 @@
+/* Field notes. Warm paper, black ink and a single inspection color. */
+.fieldNotes {
+  --stock: #f3f0e9;
+  --carbon: #20201f;
+  --signal: #ff672e;
+  --divider: #c8c6be;
+  --mono: 13px/1.3 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(24px, 5.7vw, 134px);
+  --move: 230ms cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--stock);
+  color: var(--carbon);
+  font-size: clamp(16px, 1.21vw, 20px);
+  letter-spacing: -0.022em;
+}
+.fieldNotes :is(a, button, summary) {
+  transition:
+    color var(--move),
+    background-color var(--move),
+    transform var(--move);
+}
+.fieldNotes :is(a, button):hover {
+  color: #ad370c;
+}
+.fieldNotes :is(button, a):not(.routeMap button):active {
+  transform: translateY(1px);
+}
+.fieldNotes :focus-visible {
+  outline: 3px solid #e6591b;
+  outline-offset: 3px;
+}
+.fieldNotes p {
+  font-size: inherit;
+  line-height: 1.45;
+  color: #504f49;
+  letter-spacing: -0.018em;
+  max-width: 44ch;
+}
+.fieldNotes :is(h1, h2, h3) {
+  font:
+    540 clamp(36px, 3.42vw, 68px)/1.04 Space,
+    Arial,
+    sans-serif;
+  color: inherit;
+  letter-spacing: -0.058em;
+  max-width: 18ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.fieldNotes h1 {
+  font-size: clamp(38px, 3.72vw, 76px);
+  line-height: 1.01;
+}
+.fieldNotes .label,
+.folioHead,
+.coverActions,
+.dive,
+.instrument,
+.scope span,
+.casePicker,
+.testPaper > small,
+.colophon,
+.routeMap button {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+.fieldNotes .label {
+  margin-bottom: 23px;
+}
+.fieldNotes :is(h1, h2, h3) + p {
+  margin-top: 28px;
+}
+.fieldNotes p + p {
+  margin-top: 16px;
+}
+.fieldNotes .pageWidth {
+  margin: auto;
+  width: min(calc(100% - var(--gutter) * 2), 1570px);
+}
+.byline,
+.coverActions,
+.coverActions > *,
+.dive,
+.instrument,
+.inkLink,
+.noteLink,
+.fieldNotes summary,
+.colophon,
+.colophon a,
+.places button,
+.lastPage .pageWidth > div,
+.lastPage button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.folioHead .byline {
+  position: absolute;
+  left: var(--gutter);
+  top: 32px;
+  z-index: 2;
+  font:
+    600 20px Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+.navigator {
+  position: fixed;
+  z-index: 9;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(#ffffff4d 0.7px, transparent 0.9px) 0 0/3px 3px,
+    #1d1d1d;
+  color: white;
+  border: 1px solid #141414;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px #0002;
+  padding: 5px;
+}
+.navigator #contents {
+  position: static;
+  display: flex;
+  transform: none;
+  background: #222221;
+  gap: 0;
+  padding: 0;
+  border-radius: 6px;
+}
+.navigator #contents a,
+.navigator .bookMenu {
+  padding: 13px 15px;
+  color: #f6f4ec;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 5px;
+}
+.navigator #contents a[aria-current],
+.navigator #contents a:hover {
+  background: #393936;
+  color: white;
+}
+.navigator #contents a:last-child svg {
+  color: var(--signal);
+}
+.navigator .bookMenu {
+  display: none;
+}
+.coverStory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: max(620px, 100svh);
+  border-bottom: 1px solid var(--divider);
+}
+.openingText {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 118px 3vw 108px var(--gutter);
+}
+.openingCopy {
+  width: 100%;
+}
+.openingCopy p {
+  max-width: 40ch;
+}
+.coverActions {
+  margin-top: 32px;
+  gap: 8px;
+}
+.coverActions > * {
+  text-transform: uppercase;
+  background: #e5e2db;
+  border-radius: 7px;
+  padding: 0 19px;
+  height: 48px;
+}
+.coverActions button {
+  background: var(--carbon);
+  color: #fff;
+}
+.coverActions button svg {
+  color: var(--signal);
+  transition: transform 0.48s ease;
+}
+.fieldNotes .coverActions button:hover {
+  background: #393937;
+  color: white;
+}
+.fieldNotes .coverActions a:hover {
+  color: var(--carbon);
+  background: #dad7ce;
+}
+.dive {
+  position: absolute;
+  bottom: 40px;
+  font-size: 12px;
+  color: #57554e;
+  gap: 10px;
+}
+.dive svg {
+  border-radius: 50%;
+  outline: 1px dotted currentColor;
+  outline-offset: 4px;
+  margin-left: 5px;
+  transition: transform var(--move);
+}
+.dive:hover svg {
+  transform: translateY(4px);
+}
+.inspection {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1e1e1d radial-gradient(#ffffff16 0.7px, transparent 0.9px)
+    50%/15px 15px;
+  color: #efeee7;
+}
+.inspection:before,
+.inspection:after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 116px);
+  right: 18px;
+  width: 9px;
+  height: 233px;
+  background: repeating-linear-gradient(#ffffff44 0 1px, transparent 1px 8px);
+  mask:
+    repeating-linear-gradient(black 0 1px, transparent 1px 40px),
+    linear-gradient(to left, black 4px, transparent 4px);
+}
+.inspection:after {
+  left: 18px;
+  transform: scaleX(-1);
+}
+.scope {
+  position: absolute;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  width: min(118%, 103svh);
+  aspect-ratio: 4/3;
+}
+.scope :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scope svg,
+.routeMap svg {
+  pointer-events: none;
+}
+.scope span {
+  position: absolute;
+  top: calc(75.2% + 10px);
+  left: 75.4%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ff9060;
+  white-space: nowrap;
+  background: #1e1e1d;
+  padding: 3px 5px;
+}
+.instrument {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 20px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.instrument output {
+  color: #ff905e;
+  background: none;
+  padding: 0;
+  border: none;
+  font: inherit;
+  min-width: 3ch;
+}
+.instrument input {
+  appearance: none;
+  cursor: ew-resize;
+  margin: 0;
+  width: clamp(134px, 14vw, 256px);
+  height: 46px;
+  background: linear-gradient(#9b9a94, #9b9a94) center / 100% 1px no-repeat;
+}
+.instrument input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 22px;
+  background: var(--signal);
+  border: 2px solid var(--carbon);
+  border-radius: 2px;
+}
+.instrument input::-moz-range-thumb {
+  width: 7px;
+  height: 19px;
+  background: var(--signal);
+  border: 2px solid var(--carbon);
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.fieldNotes) {
+    scroll-behavior: smooth;
+  }
+  @keyframes develop {
+    from {
+      opacity: 0.5;
+      transform: translateY(8px);
+    }
+  }
+  .turnPage,
+  .lessons details[open] > p,
+  .openingCopy {
+    animation: develop 0.26s ease-out;
+  }
+}
+.bookChapter {
+  padding-block: clamp(84px, 9vw, 176px);
+}
+.twoPages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 10vw, 190px);
+  align-items: center;
+}
+.fieldNotes .inkLink {
+  width: fit-content;
+  gap: 7px;
+  border-bottom: 1px solid;
+  padding-block: 6px;
+  letter-spacing: -0.025em;
+  font-size: 0.95em;
+  margin-top: 22px;
+}
+.fieldNotes :is(.inkLink, .noteLink, .coverActions a) svg {
+  transition: transform var(--move);
+}
+.fieldNotes :is(.inkLink, .noteLink):hover svg {
+  transform: translate(3px, -3px);
+}
+.fieldNotes .chapterHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 60px;
+  gap: 16px;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 16px;
+}
+.fieldNotes .chapterHead .label {
+  margin: 0;
+}
+.casePicker,
+.quotePick {
+  display: flex;
+  gap: 4px;
+}
+.casePicker button,
+.quotePick button {
+  border-radius: 5px;
+  padding: 13px 16px;
+  text-transform: inherit;
+}
+.fieldNotes
+  :is(.casePicker, .quotePick)
+  button:is([aria-pressed="true"], :hover) {
+  background: var(--carbon);
+  color: white;
+}
+.testPaper {
+  position: relative;
+  border: 1px dashed #aaa9a0;
+  min-width: 0;
+  padding: clamp(15px, 2.4vw, 45px);
+  background: #f7f5ef;
+}
+.testPaper:before,
+.testPaper:after {
+  content: "+";
+  position: absolute;
+  font: 20px/1 monospace;
+  top: -11px;
+  left: -6px;
+}
+.testPaper:after {
+  inset: auto -6px -10px auto;
+}
+.testPaper > small {
+  display: block;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--divider);
+  color: #494841;
+}
+.testPaper .resultPanel {
+  color: inherit;
+  background: none;
+  padding: 14px 0 0;
+}
+.testPaper .resultPanel:before {
+  display: none;
+}
+.testPaper .toggle {
+  gap: 12px;
+}
+.testPaper .toggle button {
+  white-space: normal;
+  color: #54534d;
+  font-size: 15px;
+}
+.testPaper .toggle button:is([aria-pressed="true"], :hover) {
+  color: #181816;
+  border-bottom-color: var(--signal);
+}
+.testPaper .meter strong {
+  font-size: clamp(76px, 8vw, 138px);
+  color: inherit;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+.testPaper .meter small,
+.testPaper .trialControl output {
+  color: #55534e;
+}
+.testPaper .cells i {
+  background: #ff7135;
+  border-radius: 0;
+}
+.testPaper .cells .hit {
+  background: var(--carbon);
+}
+.testPaper .boxRun b {
+  color: #a4380a;
+}
+.testPaper .boxRun b.same {
+  color: #242421;
+}
+.testPaper .resultPanel p {
+  color: #474640;
+  font-size: 15px;
+  margin-block: 8px 18px;
+}
+.testPaper .trialControl {
+  border-top: 1px dashed var(--divider);
+  font-size: 15px;
+}
+.testPaper .trialControl input {
+  accent-color: #282824;
+  cursor: pointer;
+}
+.testPaper .resultPanel :focus-visible {
+  outline-color: #c24614;
+}
+.fieldNotes summary,
+.noteLink,
+.places button {
+  justify-content: space-between;
+  font:
+    500 clamp(21px, 1.8vw, 32px)/1.2 Space,
+    sans-serif;
+  letter-spacing: -0.045em;
+  padding: 22px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.fieldNotes summary::-webkit-details-marker {
+  display: none;
+}
+.fieldNotes details[open] {
+  padding-bottom: 26px;
+}
+.fieldNotes summary svg {
+  transition: transform var(--move);
+}
+.fieldNotes details[open] summary svg {
+  transform: rotate(45deg);
+}
+.fieldNotes summary:hover {
+  color: #a3380d;
+}
+.fieldNotes details,
+.noteLink {
+  border-top: 1px solid var(--divider);
+}
+.photoBook {
+  margin-top: 68px;
+  border-bottom: 1px solid var(--divider);
+}
+.photoBook > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 26px;
+}
+.photoBook .thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.photoBook .thumb img {
+  width: 200%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.photoBook :is(.crop0, .crop3) {
+  top: 0;
+}
+.photoBook :is(.crop1, .crop2) {
+  bottom: 0;
+}
+
+#experience,
+.fieldNotes .lastPage {
+  background: #20201f;
+  color: var(--stock);
+  --divider: #52524e;
+}
+#experience p,
+.lastPage p {
+  color: #d2d0ca;
+}
+#experience .twoPages {
+  gap: 3vw;
+  grid-template-columns: 0.93fr 1.07fr;
+}
+.places {
+  margin-top: 42px;
+  border-bottom: 1px solid var(--divider);
+}
+.places button {
+  width: 100%;
+  border-top: 1px solid var(--divider);
+  font-size: clamp(19px, 1.65vw, 31px);
+  padding-block: 17px;
+  color: #d2d0ca;
+}
+.places button > span:nth-child(2) {
+  margin-left: auto;
+  font: var(--mono);
+  letter-spacing: 0;
+}
+#experience :is(button[aria-pressed="true"], a:hover, button:hover),
+.lastPage :is(a, button):hover {
+  color: #ff905e;
+}
+.jobNote {
+  min-height: 180px;
+  margin-top: 32px;
+}
+.jobNote .label {
+  margin-bottom: 10px;
+}
+.jobNote .inkLink {
+  display: inline-flex;
+  margin: 10px 18px 0 0;
+}
+.routeMap {
+  position: relative;
+}
+.routeMap svg {
+  mask-image: linear-gradient(transparent, #000 14%, #000 94%, transparent);
+  width: 100%;
+  height: auto;
+}
+.routeMap button {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 7px 9px 24px;
+  background: linear-gradient(
+    var(--carbon) 0 calc(100% - 17px),
+    transparent calc(100% - 17px)
+  );
+  color: white;
+  white-space: nowrap;
+}
+.routeMap button:after {
+  content: "";
+  display: block;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  position: absolute;
+  left: calc(50% - 5px);
+  background: currentColor;
+  box-shadow: 0 0 0 3px #20201f;
+  transition: box-shadow var(--move);
+}
+.routeMap button[aria-pressed="true"]:after {
+  box-shadow:
+    0 0 0 5px #20201f,
+    0 0 0 6px currentColor;
+}
+.routeMap button:first-of-type {
+  padding-bottom: 49px;
+  background: linear-gradient(
+    var(--carbon) 0 calc(100% - 42px),
+    transparent calc(100% - 42px)
+  );
+}
+.routeMap button:first-of-type:before {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  height: 34px;
+  border-left: 1px solid;
+}
+.fieldNotes .students {
+  margin: 55px 0 14px;
+  font:
+    500 clamp(92px, 10vw, 190px)/0.9 Space,
+    sans-serif;
+  letter-spacing: -0.09em;
+}
+.students > span:last-child {
+  color: #e7551e;
+  font-size: 0.68em;
+  vertical-align: top;
+}
+.lessons,
+.noteLink:last-child {
+  border-bottom: 1px solid var(--divider);
+}
+#writing {
+  border-top: 1px solid var(--divider);
+  align-items: start;
+}
+#writing h2 {
+  margin-bottom: 42px;
+}
+#writing aside {
+  padding: clamp(22px, 3vw, 64px);
+  background: #e9e6dd;
+}
+#writing .inkLink {
+  margin-top: 0;
+}
+#writing blockquote {
+  font:
+    500 clamp(22px, 1.8vw, 34px)/1.28 Space,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 36px 0;
+}
+#writing cite {
+  display: block;
+  font:
+    15px/1.4 Arial,
+    sans-serif;
+  margin-top: 22px;
+  letter-spacing: -0.012em;
+}
+.quotePick button {
+  font: var(--mono);
+  border: 1px solid #bfbcb3;
+}
+.fieldNotes .lastPage {
+  margin: 0;
+  padding: clamp(84px, 9vw, 176px) 0 20px;
+  display: block;
+}
+.fieldNotes .lastPage h2 {
+  max-width: none;
+}
+.lastPage .pageWidth > div {
+  margin-top: 24px;
+}
+.lastPage .pageWidth > div > a:first-child {
+  font:
+    500 clamp(22px, 2vw, 34px) Space,
+    sans-serif;
+  letter-spacing: -0.04em;
+  border-bottom: 1px solid;
+}
+.lastPage button {
+  padding: 12px;
+  gap: 5px;
+  font-size: 13px;
+}
+.lastPage .colophon {
+  border-top: 1px solid var(--divider);
+  padding: 28px 0 16px;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.lastPage .pageWidth .colophon {
+  margin-top: 104px;
+}
+.colophon a:last-child {
+  margin-left: auto;
+}
+@media (max-width: 1050px) {
+  .twoPages {
+    gap: 5vw;
+  }
+  .navigator #contents a {
+    padding-inline: 11px;
+  }
+  .fieldNotes {
+    --gutter: 4vw;
+  }
+  .coverActions > * {
+    padding-inline: 14px;
+  }
+  .routeMap button {
+    font-size: 11px;
+  }
+  .casePicker button {
+    padding-inline: 10px;
+  }
+  .scope span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 900px) {
+  .navigator {
+    left: auto;
+    right: var(--gutter);
+    transform: none;
+  }
+  .navigator .bookMenu {
+    display: flex;
+    background: #222;
+  }
+  .navigator #contents {
+    display: none;
+  }
+  .navigator #contents.expanded {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 184px;
+  }
+  .navigator:has(.expanded) .bookMenu {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .navigator #contents a {
+    padding: 14px 16px;
+  }
+}
+@media (max-width: 800px) {
+  .navigator .bookMenu {
+    text-transform: uppercase;
+  }
+  .fieldNotes {
+    --gutter: clamp(19px, 6vw, 46px);
+  }
+  .coverStory,
+  .twoPages,
+  #experience .twoPages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .openingText {
+    padding: 145px var(--gutter) 56px;
+  }
+  .fieldNotes h1 {
+    font-size: clamp(35px, 8.9vw, 48px);
+  }
+  .fieldNotes .label {
+    margin-bottom: 18px;
+  }
+  .fieldNotes :is(h1, h2, h3) + p {
+    margin-top: 22px;
+  }
+  .dive {
+    display: none;
+  }
+  .coverActions {
+    margin-top: 26px;
+  }
+  .inspection {
+    min-height: clamp(380px, 102vw, 635px);
+  }
+  .scope {
+    width: min(118%, 746px);
+    margin-top: -7%;
+  }
+  .instrument {
+    bottom: 12px;
+  }
+  .inspection:before {
+    right: 9px;
+  }
+  .inspection:after {
+    left: 9px;
+  }
+  .twoPages {
+    row-gap: 48px;
+  }
+  .fieldNotes .chapterHead {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .fieldNotes .chapterHead .label {
+    margin-bottom: 24px;
+  }
+  .testPaper {
+    padding: 24px;
+  }
+  .routeMap {
+    max-width: 550px;
+    width: 100%;
+    margin: auto;
+  }
+  .jobNote {
+    min-height: 155px;
+  }
+  .photoBook > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .students + .label {
+    margin-bottom: 0;
+  }
+  .lastPage .colophon {
+    gap: 18px;
+  }
+  .lastPage .colophon span {
+    width: 100%;
+  }
+  .lastPage .pageWidth > div {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 520px) {
+  .fieldNotes {
+    --mono: 12px/1.3 Consolas, "Liberation Mono", monospace;
+  }
+  .folioHead .byline {
+    top: 25px;
+    font-size: 18px;
+    gap: 8px;
+  }
+  .navigator {
+    top: 14px;
+  }
+  .navigator .bookMenu {
+    padding: 10px 12px;
+  }
+  .openingText {
+    padding-top: 124px;
+  }
+  .testPaper {
+    padding: 16px;
+  }
+  .casePicker button {
+    padding: 10px 6px;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .fieldNotes h2,
+  .fieldNotes h3 {
+    font-size: 32px;
+  }
+  .bookChapter {
+    padding-block: 76px;
+  }
+  .photoBook {
+    margin-top: 46px;
+  }
+  .routeMap button {
+    font-size: 10px;
+  }
+  .places button > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .jobNote {
+    min-height: 178px;
+  }
+  .lastPage .pageWidth > div {
+    gap: 6px;
+  }
+  .lastPage .pageWidth .colophon {
+    margin-top: 68px;
+    gap: 18px 12px;
+  }
+  .lastPage button {
+    padding-inline: 6px;
+  }
+  .lastPage button span {
+    position: absolute;
+    transform: translate(-80%, 34px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  .coverActions > * {
+    padding-inline: 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .fieldNotes h1 {
+    font-size: 32px;
+  }
+  .testPaper .toggle button,
+  .testPaper .boxRun > div {
+    font-size: 12px;
+  }
+  .scope span {
+    font-size: 10px;
+  }
+  .lastPage .colophon {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fieldNotes *,
+  .fieldNotes *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

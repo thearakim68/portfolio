@@ -1,0 +1,390 @@
+/* Recommendations, contact and footer. */
+.citations {
+  gap: clamp(16px, 2vw, 28px);
+}
+.citations figure {
+  position: relative;
+  border: 1px solid #e6dfd3;
+  border-radius: 22px;
+  background: #fffdf8;
+  padding: clamp(24px, 2.8vw, 40px);
+  box-shadow: 0 18px 40px -30px #5f361555;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+.citations figure:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 46px -28px #5f361570;
+}
+.citations .quoteMark {
+  display: block;
+  height: 0.5em;
+  color: var(--red);
+  font:
+    400 64px/1 Georgia,
+    serif;
+}
+.citations blockquote {
+  font-size: clamp(20px, 1.75vw, 25px);
+}
+.citations figcaption {
+  padding-top: 18px;
+  border-top: 1px solid #ece5d9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .citations figure:hover,
+  .reachCard:hover {
+    transform: none;
+    translate: none;
+    rotate: none;
+  }
+}
+.citations.three blockquote {
+  font-size: clamp(17px, 1.32vw, 19.5px);
+  line-height: 1.45;
+  max-width: none;
+}
+.citations.three figcaption {
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+.citations.three figcaption i {
+  grid-row: span 3;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #a7391917;
+  color: var(--rust);
+  font:
+    600 14px/1 Space,
+    Arial,
+    sans-serif;
+  font-style: normal;
+}
+.citations.three figcaption strong {
+  font-size: 16px;
+}
+.citations.three figcaption span {
+  font-size: 13px;
+  line-height: 1.35;
+}
+@media (min-width: 981px) {
+  .citations.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.reachMail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 26px;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #211e1a;
+  font:
+    600 clamp(16px, 1.7vw, 22px)/1.2 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+.reachMail:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 30px -18px #2b1205;
+}
+/* Footer: links, then the name at full width. */
+.filmSite footer.finale {
+  margin: 0;
+  padding: clamp(40px, 5vw, 72px) 0 22px;
+  border-radius: 0;
+  background: var(--grain), #1b1815;
+  color: #cfc9bf;
+  overflow: hidden;
+}
+.finaleTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+  gap: 30px 40px;
+  align-items: start;
+}
+.filmSite footer.finale .finaleIntro p {
+  max-width: 24ch;
+  margin: 0 0 18px;
+  color: #fff;
+  font:
+    500 clamp(19px, 1.8vw, 25px)/1.25 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.filmSite footer.finale .clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfc9bf;
+  font-size: 14px;
+}
+.finale .clock i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0683f;
+}
+.finale .clock time {
+  color: #fff;
+}
+.finaleLinks {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 24px;
+  background: none;
+  padding: 0;
+  white-space: normal;
+  box-shadow: none;
+  border-radius: 0;
+  max-height: none;
+  animation: none;
+}
+.finaleLinks div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.finaleLinks small {
+  color: #8f877b;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.finaleLinks a {
+  padding: 0;
+  color: #f2eee7;
+  font-size: 15px;
+  width: fit-content;
+}
+.finaleLinks a::after {
+  inset: auto 0 -3px;
+  display: block;
+}
+.finale .toTop {
+  color: #fff;
+  border-color: #ffffff59;
+}
+.finaleMark {
+  display: block;
+  margin: clamp(30px, 5vw, 70px) 0 0;
+  padding-inline: 2vw;
+  text-align: center;
+  white-space: nowrap;
+  color: #2c2823;
+  -webkit-text-stroke: 1px #5b5348;
+  font:
+    600 17.6vw/0.86 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+  transition:
+    color 0.5s ease,
+    -webkit-text-stroke-color 0.5s ease;
+}
+.finaleMark span {
+  color: #f0683f;
+  -webkit-text-stroke: 0;
+}
+.finaleMark:hover {
+  color: #fffdf7;
+  -webkit-text-stroke-color: #fffdf7;
+}
+.finaleBase {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding-top: 16px;
+  border-top: 1px solid #ffffff1f;
+  color: #8f877b;
+  font-size: 13px;
+}
+
+.finaleLinks a {
+  position: relative;
+  color: #f2eee7;
+  font-size: 15px;
+  width: fit-content;
+  transition: color var(--ease);
+}
+.finaleLinks a:hover {
+  color: #ff9a76;
+}
+/* Contact: a short invitation and one card. */
+.reach2 {
+  color: #fff;
+  background:
+    var(--grain),
+    radial-gradient(ellipse 60% 110% at 100% 100%, #cf5e38, transparent 70%),
+    #a73818;
+  padding: clamp(54px, 6.4vw, 96px) 0;
+}
+.reachGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 30px clamp(30px, 6vw, 90px);
+  align-items: center;
+}
+.filmSite .reach2 h2 {
+  margin: 20px 0 14px;
+  max-width: 14ch;
+  color: #fff;
+  font-size: clamp(32px, 3.9vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.filmSite .reach2 p {
+  max-width: 44ch;
+  color: #ffe9e0;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+.reachCard {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 2.6vw, 34px);
+  border-radius: 26px;
+  background: #fffdf7;
+  color: #211e1a;
+  box-shadow: 0 34px 60px -36px #2b1205;
+  transition:
+    translate 0.35s ease,
+    rotate 0.35s ease;
+}
+.reachCard:hover {
+  translate: 0 -5px;
+  rotate: -0.6deg;
+}
+.reachCard small {
+  color: #7a7267;
+  font:
+    600 12px/1.3 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.reachCard .reachMail {
+  justify-content: space-between;
+  padding: 0 0 16px;
+  border-radius: 0;
+  border-bottom: 1px solid #e0d8ca;
+  background: none;
+  font-size: clamp(19px, 2.1vw, 29px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  min-width: 0;
+}
+.reachCard .reachMail span {
+  overflow-wrap: anywhere;
+}
+.reachCard .reachMail:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--rust);
+}
+.reachCard .reachMail svg {
+  flex: none;
+  transition: rotate var(--ease);
+}
+.reachCard .reachMail:hover svg {
+  rotate: 45deg;
+}
+.reachRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.reachRow button,
+.reachRow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border-radius: 999px;
+  border: 1px solid #211e1a;
+  background: #211e1a;
+  color: #fff;
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition:
+    background var(--ease),
+    color var(--ease);
+}
+.reachRow a {
+  background: transparent;
+  color: #211e1a;
+}
+.reachRow button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+}
+.reachRow a:hover {
+  background: #211e1a;
+  color: #fff;
+}
+.reachCard :focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+.reachCard .reachStatus {
+  min-height: 0;
+  margin: 0;
+  color: #7a7267;
+}
+.reachCard .reachStatus:empty {
+  display: none;
+}
+
+.filmSite .reach2 h2 {
+  margin-top: 0;
+}
+.praise .citations figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.praise .citations figcaption {
+  margin-top: auto;
+}
+.praise .citations blockquote {
+  margin-bottom: 22px;
+}
+@media (max-width: 980px) {
+  .reachGrid {
+    grid-template-columns: 1fr;
+  }
+  .finaleTop {
+    grid-template-columns: 1fr auto;
+  }
+  .finaleLinks {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 620px) {
+  .finaleLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .finaleBase {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
