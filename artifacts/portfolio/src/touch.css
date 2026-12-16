@@ -1,4 +1,4 @@
-/* Keep the menu compact on arrival, then put every destination within a swipe. */
+/* Keep the menu compact on arrival, then page through links with the arrow. */
 .folioHead .byline {
   transition:
     opacity 0.22s ease,
@@ -19,6 +19,15 @@
 .greeting .motionToggle {
   height: 100%;
   width: 32px;
+  position: relative;
+  border-left: 0;
+}
+.greeting .motionToggle::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 6px 0;
+  border-left: 1px solid currentColor;
+  opacity: 0.32;
 }
 .navigator .moreSections {
   display: none;
@@ -431,7 +440,7 @@
     gap: 3px;
     width: auto;
     padding: 0;
-    overflow-x: auto;
+    overflow-x: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
   }
@@ -1029,9 +1038,26 @@ body::after,
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")
     repeat;
-  opacity: 0.065;
+  opacity: 0.035;
 }
 .personalLetter::after {
   position: absolute;
   opacity: 0.025;
+}
+@media (max-width: 900px) {
+  body::after {
+    opacity: 0.018;
+  }
+  .folioHead .navigator,
+  .folioHead .navigator * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+  .fieldNotes .folioHead .navigator #contents {
+    overflow-x: hidden;
+    touch-action: pan-y pinch-zoom;
+    scroll-snap-type: none;
+  }
 }

@@ -797,9 +797,9 @@
 }
 @media (max-width: 900px) {
   .workstation:not(:fullscreen) .windowBar {
-    min-height: 160px;
-    align-items: flex-end;
-    padding: 96px 23px 18px;
+    min-height: 62px;
+    align-items: center;
+    padding: 12px 20px;
   }
   .workstation .windowBar button {
     font-size: 11px;
@@ -810,7 +810,7 @@
     min-height: 44px;
   }
   .workstation .fileSelect {
-    padding: 16px 20px;
+    padding: 10px 20px;
   }
   .workstation .fileBar button {
     min-height: 46px;
@@ -827,20 +827,20 @@
     font-size: 12px;
   }
   .workstation .fileBar {
-    height: 54px;
+    height: 46px;
   }
   .workstation .sourcePath {
-    padding-block: 19px;
+    padding-block: 11px;
   }
   .workstation .printout {
-    padding: 10px 21px 18px;
+    padding: 0 21px 10px;
     scroll-margin-top: 102px;
   }
   .workstation .runRow {
-    padding: 19px 21px 22px;
+    padding: 12px 21px;
   }
   .workstation .labTerminal {
-    padding: 24px 21px 30px;
+    padding: 16px 21px 10px;
   }
   .workstation .logLine {
     line-height: 1.55;
@@ -860,13 +860,13 @@
   .workstation .sourceBox {
     font-size: 14px;
     line-height: 21px;
-    min-height: 424px;
+    min-height: calc(var(--rows) * 21px + 18px);
   }
   .workstation .labGraph {
     margin-bottom: 45px;
   }
   .workstation .checks li {
-    padding-block: 10px;
+    padding-block: 8px;
   }
   .workstation .reportTitle button {
     min-height: 39px;
@@ -943,11 +943,11 @@
 @media (max-width: 780px) {
   /* The initial report is computed locally when the editor becomes visible.
      Hold its space so anchors below the lab do not jump during a swipe. */
-  .workstation .printout {
-    min-height: calc(558px + var(--graph-height));
+  .workstation .printout:has(.reportState:only-child) {
+    min-height: calc(530px + var(--graph-height));
   }
   .workstation .labTerminal {
-    min-height: 124px;
+    min-height: 96px;
   }
 }
 @supports (view-timeline-name: --lab) and (animation-range: entry 0% entry 84%) {
@@ -984,6 +984,96 @@
       }
       to {
         transform: scale(var(--edge-scale));
+      }
+    }
+  }
+}
+@media (max-width: 900px) {
+  #workbench {
+    scroll-margin-top: calc(104px + env(safe-area-inset-top, 0px));
+  }
+  .workstation .exports {
+    padding-block: 12px;
+  }
+  .workstation .labStatus {
+    padding-block: 10px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 780px) {
+  .workstation .workbench {
+    min-height: 0;
+  }
+  .workstation .printout {
+    padding-top: 0;
+  }
+  .workstation .sourcePane {
+    min-height: 0;
+  }
+  .workstation .sourceBox {
+    flex: none;
+  }
+  .workstation .labGraph {
+    margin-bottom: 34px;
+  }
+  .workstation .chartRead {
+    margin-top: 18px;
+  }
+  .workstation .exports {
+    margin-top: 2px;
+  }
+  .workstation .runRow {
+    padding-right: 74px;
+  }
+}
+/* Slide only the edges of the lab on touch screens. Keep code glyphs and
+   editable controls at native pixel size during a swipe. */
+@media (max-width: 1000px), (pointer: coarse) {
+  .workFrame .workstation:not(:fullscreen) {
+    animation: none;
+    transform: none;
+  }
+  @supports (view-timeline-name: --lab) and
+    (animation-range: entry 0% entry 84%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .workFrame::before,
+      .workFrame::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: clamp(8px, 2vw, 14px);
+        z-index: 1;
+        pointer-events: none;
+        background: #e9e6de;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation:
+          frameIn ease-out backwards,
+          frameOut ease-in forwards;
+        animation-timeline: --lab, --lab;
+        animation-range:
+          entry 0% entry 84%,
+          exit 12% exit 100%;
+      }
+      .workFrame::after {
+        left: auto;
+        right: 0;
+        transform-origin: right;
+      }
+      @keyframes frameIn {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0);
+        }
+      }
+      @keyframes frameOut {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
       }
     }
   }

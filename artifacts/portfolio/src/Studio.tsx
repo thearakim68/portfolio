@@ -74,7 +74,14 @@ function Editor({
   const layer = useRef<HTMLPreElement>(null),
     lines = useRef<HTMLDivElement>(null);
   return (
-    <div className="sourceBox">
+    <div
+      className="sourceBox"
+      style={
+        {
+          "--rows": Math.max(7, Math.min(20, text.split("\n").length)),
+        } as React.CSSProperties
+      }
+    >
       <div className="lineCount" ref={lines} aria-hidden="true">
         {text.split("\n").map((_, i) => (
           <div key={i}>{i + 1}</div>
@@ -261,6 +268,7 @@ export function Studio({
   useEffect(() => {
     if (
       expanded ||
+      matchMedia("(max-width:1000px), (pointer:coarse)").matches ||
       (CSS.supports("view-timeline-name: --lab") &&
         CSS.supports("animation-range: entry 0% entry 84%"))
     )

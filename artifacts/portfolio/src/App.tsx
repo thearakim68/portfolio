@@ -23,7 +23,6 @@ import {
   Switch,
   Ticker,
   useEntrances,
-  usePageScroll,
   useReduced,
   useVisible,
 } from "./Motion";
@@ -133,7 +132,6 @@ const contents = [
 ];
 const sections = [["about", "Introduction"], ...contents];
 function Header() {
-  usePageScroll();
   const [open, set] = useState(false);
   const [here, mark] = useState("");
   const [atLastLink, setAtLastLink] = useState(false);
@@ -148,13 +146,9 @@ function Header() {
     if (!active) return;
     const bounds = active.getBoundingClientRect(),
       box = rail.getBoundingClientRect();
-    if (bounds.left < box.left + 6 || bounds.right > box.right - 6) {
+    if (bounds.left < box.left - 1 || bounds.right > box.right + 1) {
       rail.scrollTo({
-        left:
-          rail.scrollLeft +
-          bounds.left -
-          box.left -
-          (box.width - bounds.width) / 2,
+        left: bounds.left < box.left ? 0 : rail.scrollWidth,
         behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
           ? "instant"
           : "smooth",
@@ -167,28 +161,35 @@ function Header() {
     let isDocked = false;
     let section = "";
     let dark = false;
-    // Sample behind the left half of the fixed bar. Hit testing respects
-    // the hero mask, the editor zoom and expanded journey entries.
     const nav = document.querySelector<HTMLElement>(".folioHead .navigator")!;
+    const darkPanels = [
+      ".frameArt",
+      ".workstation",
+      "#experience",
+      "#contact",
+    ].map((s) => document.querySelector<HTMLElement>(s)!);
+    const projects = document.getElementById("projects")!;
     function contrast() {
+      // Test the panel bounds, independent of transformed text and controls.
       const box = nav.getBoundingClientRect();
-      const x = box.left + box.width * 0.42;
-      const y = box.top + box.height * 0.5;
-      function isDark(at: number) {
-        const surface = document
-          .elementsFromPoint(x, at)
-          .find((el) =>
-            el.matches(".frameArt,.workstation,section,footer,.iris"),
-          );
-        return !!surface?.matches(
-          ".frameArt,.workstation,#experience,#contact",
-        );
+      const x = box.left + box.width * 0.42,
+        y = box.top + box.height / 2;
+      const edge = dark ? -8 : 8;
+      const next = darkPanels.some((panel, index) => {
+        const r = panel.getBoundingClientRect();
+        if (
+          r.top > y - edge ||
+          r.bottom < y + edge ||
+          r.left > x ||
+          r.right < x
+        )
+          return false;
+        return index !== 0 || projects.getBoundingClientRect().top > y + edge;
+      });
+      if (next !== dark) {
+        dark = next;
+        setOnDark(next);
       }
-      // Ignore edges until the same surface spans the centre of the bar.
-      const next = isDark(y - 8);
-      if (next === dark || isDark(y + 8) !== next) return;
-      dark = next;
-      setOnDark(next);
     }
     function locate() {
       frame = 0;
@@ -277,12 +278,14 @@ function Header() {
               rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2,
             );
           }}
+          onDragStart={(e) => e.preventDefault()}
           id="contents"
           aria-label="Main"
           className={open ? "expanded" : ""}
         >
           {contents.map(([id, label]) => (
             <Link
+              draggable={false}
               href={"#" + id}
               aria-current={here === id ? "location" : undefined}
               key={id}
