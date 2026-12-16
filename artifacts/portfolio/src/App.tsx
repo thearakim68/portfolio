@@ -410,7 +410,14 @@ function Journey() {
       <div className="pageWidth twoPages bookChapter">
         <div>
           <div className="label">03 / My journey</div>
-          <h2>From websites to factory floors</h2>
+          <h2 className="journeyTitle">
+            <span>
+              <span>From websites</span>
+            </span>{" "}
+            <span>
+              <span>to factory floors</span>
+            </span>
+          </h2>
           <p>
             In Japan, I built websites. In Cambodia, I designed banking tools.
             Now I work on factory inspections in South Korea. One question has
@@ -486,15 +493,6 @@ function Journey() {
                     strokeWidth="2.7"
                     strokeLinecap="round"
                   />
-                  <circle
-                    className="sonar"
-                    cx={positions[active][0]}
-                    cy={positions[active][1]}
-                    r="14"
-                    stroke="#ff8b52"
-                    fill="none"
-                    strokeWidth="2.5"
-                  />
                 </g>
               )}
             </svg>
@@ -506,6 +504,7 @@ function Journey() {
                 style={{ left: x / 7.2 + "%", top: y / 6 + "%" }}
               >
                 {jobs[id].country}
+                {active === id && <i className="sonar" aria-hidden="true" />}
               </Key>
             ))}
           </div>

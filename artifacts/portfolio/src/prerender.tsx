@@ -50,9 +50,9 @@ export function pages(html: string) {
           author: person,
         }
       : { "@type": "ProfilePage", mainEntity: person };
-    const image = host + "kim-theara-social.jpg";
+    const image = host + "kim-theara-vision.jpg";
     const alt =
-      "Kim Theara — computer vision and machine learning. A metal part in the portfolio’s interactive scratch inspection.";
+      "Kim Theara, computer vision and machine learning. A split view shows a metal part and the scratch its camera scan reveals.";
     const tags = `<title>${escape(title)}</title>
  <meta name="description" content="${escape(s.intro)}">
  <meta property="og:title" content="${escape(title)}">

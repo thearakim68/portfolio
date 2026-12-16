@@ -24,7 +24,7 @@
   display: none;
 }
 .greeting > div {
-  margin-inline: 3px;
+  margin-inline: 6px;
   mask-image: linear-gradient(
     to right,
     transparent,
@@ -257,8 +257,15 @@
   stroke-dashoffset: 0;
 }
 .sonar {
-  transform-box: fill-box;
-  transform-origin: center;
+  position: absolute;
+  bottom: -8px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border: 1px solid #ff8b52;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .routeMap.arrived .tripLine {
@@ -445,7 +452,7 @@
   .folioHead:is(.docked, .menuOpen) .navigator .greeting {
     display: flex;
     height: 28px;
-    margin-top: 2px;
+    margin-top: 6px;
     font-size: 13px;
   }
   .folioHead .byline,
