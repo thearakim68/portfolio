@@ -14,49 +14,67 @@ async function capture() {
     await page.waitForSelector(".scope canvas");
     await page.evaluate(async () => {
       await document.fonts.ready;
-      const inspection = document.querySelector(".frameArt");
+      const { rotor } = await import("/src/rotor.ts");
       const mark = document.querySelector(".byline svg");
+      const dots = document.querySelector(".scope canvas");
       const card = document.createElement("main");
       card.className = "shareCard";
       card.innerHTML = `
         <header><span>Portfolio</span></header>
         <h1>Kim<br>Theara<span>.</span></h1>
         <p>Computer vision<br>&amp; machine learning</p>
-        <div class="window">
-          <div class="chrome"><b></b><b></b><b></b><span>kimtheara.vercel.app</span></div>
-          <div class="screen"></div>
+        <div class="sensor">
+          <div class="dial"></div>
+          <div class="disc">
+            <canvas width="2160" height="1620"></canvas>
+            <div class="scan"></div>
+          </div>
+          <div class="beam"></div>
+          <svg viewBox="0 0 720 540" fill="none" stroke="#ff7135">
+            <path d="M333 292v-21h21m19 0h21v21m0 37v21h-21m-19 0h-21v-21" stroke-width="2.7"/>
+            <path d="M394 350l59 67h93" stroke-width="1.5"/>
+            <circle cx="546" cy="417" r="4" fill="#ff7135"/>
+          </svg>
+          <div class="tag">Scratch</div>
         </div>`;
       card.querySelector("header").prepend(mark.cloneNode(true));
-      card.querySelector(".screen").append(inspection);
+      rotor(card.querySelector("canvas").getContext("2d"), 0, false);
+      // Register the two renderings against the same silhouette.
+      const dark = card.querySelector("canvas").cloneNode();
+      const ctx = dark.getContext("2d");
+      ctx.drawImage(card.querySelector("canvas"), 0, 0);
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillStyle = "#171916";
+      ctx.fillRect(0, 0, dark.width, dark.height);
+      card.querySelector(".scan").append(dark, dots);
       document.body.replaceChildren(card);
     });
     await page.addStyleTag({
       content: `
-      .shareCard { position:fixed; inset:0; overflow:hidden; background:#f3f0e9; color:#20201f;
-        display:flex; justify-content:center; align-items:start; flex-direction:column; padding-left:78px }
-      .shareCard header { display:flex; align-items:center; gap:20px; font:20px Consolas,monospace;
-        text-transform:uppercase; letter-spacing:.105em; margin-bottom:57px }
-      .shareCard header svg { width:55px; height:42px }
-      .shareCard h1 { font:610 126px/.92 Space; margin:0 0 38px -6px; letter-spacing:-.068em }
-      .shareCard h1 span { margin-left:.045em; color:#f75b1d }
-      .shareCard p { font:500 36px/1.1 Space; color:#52504b; letter-spacing:-.048em; margin:0 }
-      .window { position:absolute; right:64px; top:62px; width:578px; height:502px; border-radius:18px;
-        background:#242422; overflow:hidden; transform:rotate(-3deg); box-shadow:0 28px 45px -12px #35230c40,0 5px 12px #46351d20 }
-      .chrome { height:46px; background:#292928; border-bottom:1px solid #ffffff20;
-        display:flex; align-items:center; gap:8px; padding:0 20px }
-      .chrome b { background:#817f77; border-radius:50%; width:10px; height:10px }
-      .chrome b:first-child { background:#ff702d }
-      .chrome span { position:absolute; width:100%; left:0; text-align:center; font:15px Consolas,monospace; color:#f3f0e9 }
-      .screen { position:relative; height:456px }
-      .shareCard .scope { width:585px; margin-top:-40px }
-      .shareCard .scope span { font:600 14px Consolas,monospace; text-transform:uppercase }
-      .shareCard .instrument { transform:none; bottom:19px; left:0; width:100%; justify-content:center; font:14px Consolas,monospace; text-transform:uppercase }
-      .shareCard .instrument input { width:134px }
+      .shareCard {position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse 620px 540px at 73% 45%,#464745 0%,#20211f 56%,#141513 100%);color:#f7f4eb;padding-left:70px;display:flex;flex-direction:column;align-items:start;justify-content:center}
+      .shareCard:before {content:"";position:absolute;inset:0;background:radial-gradient(circle,#e4dfd14a .88px,transparent 1.1px) 0 0/16px 16px;mask-image:linear-gradient(90deg,transparent 22%,#000 80%)}
+      .shareCard header {display:flex;align-items:center;gap:23px;text-transform:uppercase;font:19px/1 Consolas,monospace;letter-spacing:.13em;margin-bottom:58px}
+      .shareCard header svg{width:53px;height:40px}
+      .shareCard header span{border-left:1px solid #70716b;padding:4px 0 4px 22px;color:#deddd6}
+      .shareCard h1{position:relative;z-index:1;font:600 129px/.91 Space;margin:0 0 42px -8px;letter-spacing:-.069em}
+      .shareCard h1 span{color:#ff682a;margin-left:.04em}
+      .shareCard p{font:460 35px/1.1 Space;letter-spacing:-.046em;margin:0;color:#d3d3cc}
+      .sensor{position:absolute;left:422px;top:-9px;width:844px;height:633px}
+      .dial {position:absolute;width:604px;height:604px;left:120px;top:14px;border-radius:50%;border:1px solid #f3e6d225}
+      .dial:before{content:'';position:absolute;inset:5px;border-radius:50%;background:repeating-conic-gradient(#e4dbcd85 0 .21deg,transparent .21deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97%)}
+      .sensor svg,.disc,.disc canvas,.scan{position:absolute;inset:0;width:100%;height:100%}
+      .disc{filter:drop-shadow(-12px 33px 16px #03040080)}
+      .scan{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}
+      .disc>canvas{clip-path:polygon(0 0,60% 0,40% 100%,0 100%)}
+      .beam{position:absolute;width:3px;height:90%;top:5%;left:50%;transform:rotate(14.93deg);background:linear-gradient(transparent,#ff6123 12%,#ffdda1 54%,#ff642a 86%,transparent);filter:drop-shadow(0 0 3px #ff5711) drop-shadow(0 0 9px #ff4f00) drop-shadow(0 0 15px #ff5f07)}
+      .tag{position:absolute;left:76%;top:78%;padding:7px 12px;background:#ff7135;color:#161512;border-radius:4px;text-transform:uppercase;font:700 17px/1 Consolas,monospace;letter-spacing:.04em;transform:translate(-50%,4px)}
     `,
     });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     await page.screenshot({
-      path: path.resolve(__dirname, "../public/kim-theara-social.jpg"),
+      path: path.resolve(__dirname, "../public/kim-theara-vision.jpg"),
       quality: 95,
     });
   } finally {

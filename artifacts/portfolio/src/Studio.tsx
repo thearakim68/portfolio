@@ -186,7 +186,7 @@ function ReportView({ report, id }: { report: Report; id: number }) {
                   style={{
                     height:
                       Math.max(2, (100 * row.metrics[primary]) / max) + "%",
-                    animationDelay: i * 30 + "ms",
+                    animationDelay: i * 45 + "ms",
                   }}
                 />
                 <span>{row.x}</span>
@@ -254,10 +254,17 @@ export function Studio({
   const [expanded, expand] = useState(false);
   const [canExpand, allow] = useState(false);
   const [station, visible] = useVisible<HTMLDivElement>(0.04);
-  const panel = useRef<HTMLDivElement>(null);
-  // Measure the unscaled wrapper so the transition cannot feed back into itself.
+  const [panel, reportVisible] = useVisible<HTMLDivElement>(0.26);
+  // Older WebViews use one transform write per frame. Modern browsers
+  // drive both phases from the unscaled wrapper's view timeline.
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (
+      expanded ||
+      (CSS.supports("view-timeline-name: --lab") &&
+        CSS.supports("animation-range: entry 0% entry 84%"))
+    )
+      return;
     const wrapper = frame.current!,
       element = station.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -276,12 +283,11 @@ export function Studio({
         ),
       );
       const ease = part * part * (3 - 2 * part);
-      const inset = expanded || reduced.matches ? 0 : 1 - ease;
+      const inset = reduced.matches ? 0 : 1 - ease;
       const scale = 1 - inset * (innerWidth < 781 ? 0.085 : 0.14);
       if (scale === lastScale) return;
       lastScale = scale;
-      element.style.setProperty("--lab-scale", String(scale));
-      element.style.setProperty("--lab-radius", inset * 15 + "px");
+      element.style.transform = scale === 1 ? "" : `scale(${scale})`;
     }
     function schedule() {
       if (!request) request = requestAnimationFrame(zoom);
@@ -304,6 +310,7 @@ export function Studio({
     return () => {
       observer.disconnect();
       nearby.disconnect();
+      element.style.removeProperty("transform");
       cancelAnimationFrame(request);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -505,7 +512,11 @@ export function Studio({
                 )}
               </div>
             </div>
-            <div className="printout" ref={panel} aria-busy={busy}>
+            <div
+              className={reportVisible ? "printout inView" : "printout"}
+              ref={panel}
+              aria-busy={busy}
+            >
               <div className="reportState" role="status">
                 {busy
                   ? "Running comparison…"
@@ -545,7 +556,7 @@ export function Studio({
           </div>
           <div className="labStatus">
             <span>KT / 02</span>
-            <span>Sample data · runs locally</span>
+            <span className="labSession">Runs on this device</span>
             <span>{source ? "TypeScript" : "Simulation script"}</span>
           </div>
         </div>

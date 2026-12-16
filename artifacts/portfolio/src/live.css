@@ -70,7 +70,7 @@ body:has(:target, .study, .folioHead.docked) .boot {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .awaiting:is(.arrived),
+  .awaiting:is(.arrived):not(.workstation, .journeyTitle),
   .study .lead,
   .jobNote:not([hidden]),
   .lessons details[open] ul {
@@ -972,5 +972,36 @@ body:has(:target, .study, .folioHead.docked) .boot {
 @media (max-width: 800px) {
   .frameArt {
     transform-origin: center bottom;
+  }
+}
+/* Reveal the two lines separately as the lab recedes. */
+.journeyTitle > span {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0 0.13em;
+  margin: -0.08em 0 -0.13em;
+}
+.journeyTitle > span > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journeyTitle.arrived > span > span {
+    animation: lineUp 0.88s var(--spring) both;
+  }
+  .journeyTitle.arrived > span:last-child > span {
+    animation-delay: 0.105s;
+  }
+  .journeyTitle + p.arrived {
+    animation-delay: 0.14s;
+  }
+  @keyframes lineUp {
+    from {
+      transform: translateY(115%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
   }
 }

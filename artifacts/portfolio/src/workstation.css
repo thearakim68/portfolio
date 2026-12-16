@@ -307,6 +307,7 @@
   color: #f2f0e7;
 }
 .printout {
+  --graph-height: clamp(82px, 12svh, 190px);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -356,7 +357,7 @@
   display: flex;
   position: relative;
   gap: 3px;
-  height: clamp(82px, 12svh, 190px);
+  height: var(--graph-height);
   margin: 13px 0 38px;
   background: transparent;
 }
@@ -473,7 +474,7 @@
 }
 .labTerminal {
   min-height: 120px;
-  background: #1b1c19;
+  background: transparent;
   border-top: 1px solid var(--edge);
   padding: 14px 2.1vw;
   font-size: 13px;
@@ -496,8 +497,7 @@
 }
 .labStatus {
   padding: 9px 2.1vw;
-  background: #ede9de;
-  color: #21231f;
+  color: #cccac1;
   font-size: 11px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -507,7 +507,11 @@
     }
   }
   .labGraph i {
-    animation: graphBar 0.48s var(--spring) both;
+    animation: graphBar 0.68s var(--spring) both;
+    animation-play-state: paused;
+  }
+  .printout.inView .labGraph i {
+    animation-play-state: running;
   }
   .workstation.arrived .fileRail details,
   .workstation.arrived .sourcePane,
@@ -736,9 +740,7 @@
   isolation: isolate;
 }
 .workFrame .workstation:not(:fullscreen) {
-  transform: scale(var(--lab-scale, 1));
-  border-radius: var(--lab-radius, 0);
-  transform-origin: center;
+  border-radius: 14px;
 }
 .fieldNotes .workstation :is(.reportTitle button, .resetLab, .exports a) {
   border: 1px solid #62645e;
@@ -767,7 +769,7 @@
 }
 @media (max-width: 1000px) {
   #code {
-    padding-bottom: 78px;
+    padding-bottom: clamp(42px, 7vw, 68px);
   }
   .workstation .fileSelect {
     padding: 18px 24px;
@@ -919,5 +921,70 @@
 @media (prefers-reduced-motion: reduce) {
   .workFrame .workstation {
     transform: none !important;
+  }
+}
+/* Keep the bottom edge a single surface, even at fractional scale. */
+.labSession {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.labSession::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff935f;
+  box-shadow: 0 0 0 3px #ff935f20;
+}
+.workstation .labStatus {
+  padding-block: 16px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 780px) {
+  /* The initial report is computed locally when the editor becomes visible.
+     Hold its space so anchors below the lab do not jump during a swipe. */
+  .workstation .printout {
+    min-height: calc(558px + var(--graph-height));
+  }
+  .workstation .labTerminal {
+    min-height: 124px;
+  }
+}
+@supports (view-timeline-name: --lab) and (animation-range: entry 0% entry 84%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .workFrame {
+      view-timeline-name: --lab;
+    }
+    .workFrame .workstation:not(:fullscreen) {
+      --edge-scale: 0.86;
+      animation:
+        openLab cubic-bezier(0.32, 0, 0.23, 1) backwards,
+        closeLab cubic-bezier(0.45, 0, 0.36, 1) forwards;
+      animation-timeline: --lab, --lab;
+      animation-range:
+        entry 0% entry 84%,
+        exit 12% exit 96%;
+    }
+    @media (max-width: 780px) {
+      .workFrame .workstation:not(:fullscreen) {
+        --edge-scale: 0.915;
+      }
+    }
+    @keyframes openLab {
+      from {
+        transform: scale(var(--edge-scale));
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+    @keyframes closeLab {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(var(--edge-scale));
+      }
+    }
   }
 }
