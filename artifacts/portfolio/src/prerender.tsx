@@ -34,7 +34,7 @@ export function pages(html: string) {
       slug: "",
       title: "Kim Theara | Computer Vision & Machine Learning",
       intro:
-        "Kim Theara works on computer vision at INTELLIZ in South Korea. See how he helps cameras count boxes and spot damage, and explore his work in design and teaching.",
+        "Kim Theara works on machine learning and physical AI at INTELLIZ in South Korea. Try his computer vision case studies and follow his path from design to AI.",
     },
     ...scenarios,
     ...studies,

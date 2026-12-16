@@ -1,0 +1,363 @@
+.postmarkButton {
+  position: fixed;
+  z-index: 8;
+  right: clamp(14px, 2.3vw, 42px);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  isolation: isolate;
+}
+.postmarkButton svg {
+  overflow: visible;
+  width: 100%;
+  filter: drop-shadow(0 4px 6px #11090042);
+  rotate: -6deg;
+  transition:
+    rotate 0.32s,
+    scale 0.32s;
+}
+.noteSlip {
+  transition: transform 0.35s var(--spring);
+}
+.letterHint {
+  position: absolute;
+  right: calc(100% + 9px);
+  background: #22221f;
+  color: #fffaf1;
+  white-space: nowrap;
+  border: 1px solid #ffffff40;
+  padding: 9px 13px;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px #0002;
+  font:
+    500 14px/1.3 Space,
+    Arial,
+    sans-serif;
+  opacity: 0;
+  transition: opacity 0.22s;
+  pointer-events: none;
+}
+.postmarkButton:focus-visible .letterHint {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .postmarkButton:hover .letterHint {
+    opacity: 1;
+  }
+  .postmarkButton:hover svg {
+    rotate: 0deg;
+    scale: 1.05;
+  }
+  .postmarkButton:hover .noteSlip {
+    transform: translateY(-5px);
+  }
+}
+html:has(.personalLetter[open]) {
+  overflow: hidden;
+}
+.personalLetter {
+  --paper: #faf7ee;
+  --ink: #242420;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(570px, calc(100vw - 32px));
+  height: min(780px, 88vh);
+  height: min(
+    780px,
+    calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+  );
+  max-height: none;
+  max-width: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 100px #0004,
+    0 4px 14px #0002;
+}
+.personalLetter[open] {
+  display: flex;
+  flex-direction: column;
+}
+.personalLetter::backdrop {
+  background: #11120fd1;
+  backdrop-filter: blur(5px);
+}
+.letterBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #dad6ca;
+  position: relative;
+  padding: 10px 14px 10px 25px;
+  font:
+    12px/1.3 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.letterBar button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  background: #ebe7dc;
+  cursor: pointer;
+  color: var(--ink);
+}
+.letterBar button:hover {
+  background: #dfd9c9;
+}
+.letterProgress {
+  position: absolute;
+  bottom: -1px;
+  left: 5px;
+  height: 2px;
+  width: calc(100% - 10px);
+  transform-origin: left;
+  background: #cc4711;
+}
+.letterPage {
+  margin-bottom: 19px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c2bdaf transparent;
+  outline-offset: -4px;
+}
+.letterPaper {
+  padding: clamp(24px, 5vw, 48px);
+  position: relative;
+  background: linear-gradient(110deg, #ffffff35, transparent 37%);
+}
+.letterPaper h2 {
+  font:
+    600 clamp(29px, 6.6vw, 43px)/1.06 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.056em;
+  margin: 0 0 28px;
+  color: inherit;
+}
+.letterPaper p {
+  font:
+    400 clamp(16px, 2.2vw, 18px)/1.56 Arial,
+    sans-serif;
+  color: #44433f;
+  letter-spacing: -0.012em;
+  margin: 0 0 1.13em;
+  text-wrap: pretty;
+}
+.letterPaper .letterEmphasis,
+.letterPaper strong {
+  font:
+    600 1.18em/1.34 Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+.letterPaper p.letterEmphasis {
+  font-size: clamp(19px, 3.6vw, 22px);
+}
+.signedBy {
+  font:
+    italic 27px/1.4 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  rotate: -3deg;
+  transform-origin: left;
+}
+.finishLetter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 20px;
+  margin-top: 32px;
+  font:
+    14px Space,
+    Arial,
+    sans-serif;
+  width: 100%;
+  cursor: pointer;
+}
+.finishLetter svg {
+  color: #ff8853;
+}
+.letterStamp {
+  position: absolute;
+  right: 9%;
+  top: 40px;
+  rotate: 9deg;
+}
+.letterStamp b {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 75px;
+  background: #fa7135;
+  color: #242420;
+  font:
+    700 31px Space,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.08em;
+  border: 7px solid #fa7135;
+  box-shadow: inset 0 0 0 1px #48280d88;
+  mask:
+    radial-gradient(circle at 4px 0, transparent 2px, black 2.5px) top/8px 52%
+      repeat-x,
+    radial-gradient(circle at 4px 100%, transparent 2px, black 2.5px) bottom/8px
+      52% repeat-x;
+}
+.letterStamp svg {
+  position: absolute;
+  right: 60%;
+  top: 21%;
+  opacity: 0.58;
+}
+@media (min-width: 801px) {
+  .fieldNotes .lastPage .colophon {
+    padding-right: 54px;
+  }
+}
+@media (max-width: 900px) {
+  .postmarkButton {
+    width: 52px;
+    height: 52px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 520px) {
+  .personalLetter {
+    width: calc(100vw - 24px);
+    border-radius: 15px;
+  }
+  .letterStamp {
+    scale: 0.75;
+    transform-origin: top right;
+    right: 7%;
+    top: 24px;
+  }
+  .letterStamp svg {
+    right: 45%;
+    top: 4%;
+  }
+  .letterBar {
+    padding: 8px 10px 8px 20px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  .letterStamp {
+    scale: 0.58;
+  }
+  .letterPaper {
+    padding: 21px;
+  }
+  .letterPaper h2 {
+    font-size: 26px;
+  }
+}
+@media (max-height: 520px) {
+  .personalLetter {
+    height: 94dvh;
+  }
+  .letterBar {
+    padding-block: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .postmarkButton:not(.opened) {
+    animation:
+      postIn 0.55s 1.7s var(--spring) backwards,
+      postShake 0.8s 2.5s ease-in-out,
+      postShake 0.8s 11s ease-in-out;
+  }
+  .postmarkButton:not(.opened) .letterHint {
+    animation: postHint 8s 2.2s backwards;
+  }
+  .personalLetter[open]::backdrop {
+    animation: veil 0.38s 0.21s both;
+  }
+  .personalLetter[open].folding::backdrop {
+    animation: veil 0.36s ease-in reverse both;
+  }
+  @keyframes postIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.75);
+    }
+  }
+  @keyframes postShake {
+    20%,
+    60% {
+      rotate: 10deg;
+    }
+    40%,
+    80% {
+      rotate: -7deg;
+    }
+  }
+  @keyframes postHint {
+    0%,
+    100% {
+      opacity: 0;
+      translate: 7px 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+  @keyframes veil {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postmarkButton * {
+    transition: none;
+  }
+}
+.letterBack {
+  position: absolute;
+  inset: 0;
+  background: #272724;
+  color: #ff804b;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  font:
+    700 90px Space,
+    sans-serif;
+}
+.letterBack span {
+  border: 6px dashed;
+  padding: 0.2em;
+  letter-spacing: -0.08em;
+}
+html:has(.personalLetter[open]) .letterHint {
+  visibility: hidden;
+}

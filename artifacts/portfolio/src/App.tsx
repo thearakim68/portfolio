@@ -12,6 +12,7 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 import { Cover } from "./Cover";
+import { Letter } from "./Letter";
 import { Studio } from "./Studio";
 import {
   Counter,
@@ -22,6 +23,7 @@ import {
   Switch,
   Ticker,
   useEntrances,
+  usePageScroll,
   useReduced,
   useVisible,
 } from "./Motion";
@@ -36,10 +38,10 @@ const email = "thearakim68@gmail.com";
 const jobs = [
   {
     country: "South Korea",
-    role: "Computer vision & machine learning",
+    role: "Machine learning & AI research",
     company: "INTELLIZ Corp.",
     time: "Current role",
-    text: "At INTELLIZ, I help build factory inspection systems. I set up cameras, use machine learning to spot defects and develop the software that shows the results. A useful alert should help someone see where to look and decide what to do next.",
+    text: "At INTELLIZ, I develop machine learning models and research new uses for AI. I also build physical AI applications that help machines sense and respond to the world around them. One example is a camera system that spots tiny defects on a factory line. Occasionally, I help the team with UX and UI design too.",
     links: [],
   },
   {
@@ -47,15 +49,15 @@ const jobs = [
     role: "Business banking design",
     company: "ABA Bank",
     time: "Previous role",
-    text: "At ABA Bank, I designed internet banking, mobile banking and web pages for businesses. I worked on the steps people take to check and approve a payment. Before money leaves an account, the amount and the recipient need to be clear.",
+    text: "At ABA Bank, I designed online banking, mobile banking and websites for businesses. One task was to make payment approvals easier. Before someone taps “Approve”, they need to see two things clearly. Who gets the money? How much will they receive?",
     links: [["ABA Business", "https://www.ababank.com/aba-business/"]],
   },
   {
     country: "Japan",
-    role: "UX, UI & web development",
+    role: "Brand design, UX/UI & web development",
     company: "Kirirom Digital",
     time: "Two years in Japan",
-    text: "At Kirirom Digital, I worked on UX and UI design, built websites and helped with day-to-day operations. One project was the English site for Mirai Kikai. I had to think about how someone seeing its robots for the first time would understand what they do.",
+    text: "At Kirirom Digital, I worked on a range of projects, from creating brand identities to designing and building websites. I also helped run daily operations. One project was the English website for Mirai Kikai. The challenge was to show first-time visitors what the company’s robots could do.",
     links: [
       ["Mirai Kikai", "https://miraikikai.jp/en/"],
       [
@@ -100,7 +102,7 @@ const community = [
   ],
   [
     "Community",
-    "I spoke to students at PSE about moving from design into web development.",
+    "At PSE, I shared how I went from designing websites to building them.",
     "At JCI Cambodia, I helped organise events for young professionals.",
     "Connect on LinkedIn",
     "https://www.linkedin.com/in/kimtheara-productdesign-ai-expert/",
@@ -108,7 +110,7 @@ const community = [
   [
     "Research",
     "At Kagawa University, I studied how people in Japan and Cambodia use AI tools.",
-    "I wanted to know when a translation alone leaves people unsure of what to do next.",
+    "I wanted to understand why people can read a translation and still feel unsure what to do next.",
     "Read my writing",
     "https://medium.com/@thearakim68",
   ],
@@ -122,7 +124,7 @@ const community = [
 ];
 
 const contents = [
-  ["projects", "Projects"],
+  ["projects", "Studies"],
   ["code", "Code lab"],
   ["experience", "Journey"],
   ["community", "Teaching"],
@@ -131,9 +133,11 @@ const contents = [
 ];
 const sections = [["about", "Introduction"], ...contents];
 function Header() {
+  usePageScroll();
   const [open, set] = useState(false);
   const [here, mark] = useState("");
   const [atLastLink, setAtLastLink] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const [scrolled, dock] = useState(false);
   useEffect(() => {
     const rail = document.getElementById("contents");
@@ -162,6 +166,30 @@ function Header() {
     let frame = 0;
     let isDocked = false;
     let section = "";
+    let dark = false;
+    // Sample behind the left half of the fixed bar. Hit testing respects
+    // the hero mask, the editor zoom and expanded journey entries.
+    const nav = document.querySelector<HTMLElement>(".folioHead .navigator")!;
+    function contrast() {
+      const box = nav.getBoundingClientRect();
+      const x = box.left + box.width * 0.42;
+      const y = box.top + box.height * 0.5;
+      function isDark(at: number) {
+        const surface = document
+          .elementsFromPoint(x, at)
+          .find((el) =>
+            el.matches(".frameArt,.workstation,section,footer,.iris"),
+          );
+        return !!surface?.matches(
+          ".frameArt,.workstation,#experience,#contact",
+        );
+      }
+      // Ignore edges until the same surface spans the centre of the bar.
+      const next = isDark(y - 8);
+      if (next === dark || isDark(y + 8) !== next) return;
+      dark = next;
+      setOnDark(next);
+    }
     function locate() {
       frame = 0;
       const y = window.scrollY;
@@ -171,6 +199,7 @@ function Header() {
         dock(nextDocked);
         if (nextDocked) set(false);
       }
+      contrast();
       let next = "";
       if (y + innerHeight >= document.documentElement.scrollHeight - 3)
         next = "contact";
@@ -188,9 +217,13 @@ function Header() {
       if (!frame) frame = requestAnimationFrame(locate);
     };
     locate();
+    const observer = new ResizeObserver(queue);
+    observer.observe(nav);
+    observer.observe(document.body);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", locate);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", locate);
@@ -199,7 +232,10 @@ function Header() {
   return (
     <header
       className={
-        "folioHead" + (scrolled ? " docked" : "") + (open ? " menuOpen" : "")
+        "folioHead" +
+        (onDark ? " onDark" : "") +
+        (scrolled ? " docked" : "") +
+        (open ? " menuOpen" : "")
       }
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
@@ -227,6 +263,7 @@ function Header() {
       <div className="navigator">
         <Key
           className="bookMenu"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="contents"
           onClick={() => set(!open)}
@@ -286,20 +323,20 @@ const cases = [
   [
     "Hidden scratches",
     "Would a second light catch more scratches?",
-    "A scratch casts a tiny shadow. Light from another angle can make it easier to see.",
+    "A scratch can disappear in the glare. Light the part from a different angle and the scratch may cast a tiny shadow.",
     "Try a second light on the same 40 scratched parts. How many more scratches can the camera see? How many good parts would someone have to check again?",
   ],
   [
     "Box counts",
     "Five boxes. Why does the screen say ten?",
-    "When a box passes behind a post, the camera loses sight of it. If it gets a new number on the other side, the shop may promise a customer a box it doesn’t have.",
+    "When a box passes behind a post, the camera loses sight of it. If the camera counts it again when it reappears, the shop may sell stock it doesn’t have.",
     "Choose “Track each box” to keep its number during a short gap. Make the gap wider to see when that stops working.",
   ],
   [
     "Missed defects",
     "How can a camera be 99% right and miss every fault?",
     "Imagine 1,000 parts. Only ten are faulty. A system that approves everything scores 99% and still misses all ten.",
-    "Try sending uncertain parts to a person. How many checks would you ask someone to do to catch the last fault?",
+    "Send the parts the camera is unsure about to a person for a second look. How many extra checks does it take to catch all ten faults?",
   ],
 ];
 function Experiments({
@@ -314,7 +351,7 @@ function Experiments({
     <section id="projects" className="paperBand">
       <div className="pageWidth bookChapter" id="approach">
         <div className="chapterHead">
-          <div className="label">01 / Interactive projects</div>
+          <div className="label">01 / Interactive case studies</div>
           <div
             className="casePicker"
             onClick={(e) => {
@@ -354,7 +391,7 @@ function Experiments({
             <p>{story}</p>
             <p>{hint}</p>
             <Link className="inkLink" href={studyLink(scenarios[choice].slug)}>
-              Explore the full test <ArrowUpRight size={17} />
+              Explore the case study <ArrowUpRight size={17} />
             </Link>
           </div>
           <div className="testPaper">
@@ -412,17 +449,17 @@ function Journey() {
           <div className="label">03 / My journey</div>
           <h2 className="journeyTitle">
             <span>
-              <span>From websites</span>
+              <span>From design</span>
             </span>{" "}
             <span>
-              <span>to factory floors</span>
+              <span>to physical AI</span>
             </span>
           </h2>
           <p>
-            In Japan, I built websites. In Cambodia, I designed banking tools.
-            Now I work on factory inspections in South Korea. One question has
-            stayed with me. What does someone need to see before they can make a
-            decision?
+            In Japan, I helped businesses tell their stories through branding
+            and websites. In Cambodia, I designed banking tools that help people
+            check a payment before sending money. Today in South Korea, I work
+            on AI that helps machines understand what’s in front of them.
           </p>
           <div className="places">
             {[2, 1, 0].map((id) => (
@@ -541,11 +578,12 @@ function Learning() {
       <div className="pageWidth bookChapter twoPages">
         <div>
           <div className="label">04 / Teaching &amp; community</div>
-          <h2>What would you have to explain?</h2>
+          <h2>Teaching students to design apps</h2>
           <p>
-            When I teach app design, I ask students to imagine sitting next to
-            someone using their app for the first time. Any moment they want to
-            jump in and help is a good place to start redesigning.
+            I ask students to picture someone opening their app for the first
+            time. The person pauses. Where should they tap? That’s where we
+            start. We look for a clearer word, a better button or a step we can
+            leave out.
           </p>
           <div className="studentCount">
             <div className="students">
@@ -862,5 +900,10 @@ export default function App({
   }, [current]);
   if (featured >= 0) return <Simulation key={current} id={featured} />;
   if (simple >= 0) return <Study key={current} id={simple} back={backLink()} />;
-  return <Home choice={choice} pick={pick} />;
+  return (
+    <>
+      <Home choice={choice} pick={pick} />
+      <Letter />
+    </>
+  );
 }

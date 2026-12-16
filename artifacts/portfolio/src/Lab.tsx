@@ -16,11 +16,12 @@ export function Lab() {
   return (
     <details className="photoBook">
       <summary>
-        <Roll>Try four tools with your own photo</Roll> <Plus size={19} />
+        <Roll>Try four photo tests</Roll> <Plus size={19} />
       </summary>
       <p>
-        Choose a tool and use a sample or your own image. Your photo stays on
-        your device.
+        Can a camera count washers or spot a scratch? You can also check how
+        sharp a photo is and see which colours stand out. Start with a sample,
+        then try your own photo. It stays on your device.
       </p>
       <div>
         {studies.map((item, i) => (
@@ -110,7 +111,7 @@ export function Study({ id, back }: { id: number; back: string }) {
       <header>
         <Link href={back}>
           <ArrowLeft />
-          All projects
+          All studies
         </Link>
         <Link href={studyLink(next.slug)}>
           Next study <ArrowRight />
@@ -274,7 +275,7 @@ export function Study({ id, back }: { id: number; back: string }) {
         </article>
       </div>
       <Link className="next" href={studyLink(next.slug)}>
-        <small>Next project</small>
+        <small>Next study</small>
         {next.title} <ArrowRight />
       </Link>
     </main>
