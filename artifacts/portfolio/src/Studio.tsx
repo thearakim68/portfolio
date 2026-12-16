@@ -289,11 +289,21 @@ export function Studio({
     zoom();
     const observer = new ResizeObserver(schedule);
     observer.observe(wrapper);
-    window.addEventListener("scroll", schedule, { passive: true });
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting)
+          window.addEventListener("scroll", schedule, { passive: true });
+        else window.removeEventListener("scroll", schedule);
+        schedule();
+      },
+      { rootMargin: "200px" },
+    );
+    nearby.observe(wrapper);
     window.addEventListener("resize", schedule);
     reduced.addEventListener("change", schedule);
     return () => {
       observer.disconnect();
+      nearby.disconnect();
       cancelAnimationFrame(request);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);

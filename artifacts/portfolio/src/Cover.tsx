@@ -183,59 +183,91 @@ function Defects() {
 }
 function usePassage() {
   const ref = useRef<HTMLDivElement>(null);
+  const [reading, read] = useState(false);
   useEffect(() => {
-    const el = ref.current!,
-      iris = document.querySelector<HTMLElement>(".iris")!;
+    const el = ref.current!;
     const cover = el.querySelector<HTMLElement>(".coverStory")!;
+    const iris = document.querySelector<HTMLElement>(".iris")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const clamp = (n: number) => Math.max(0, Math.min(n, 1));
+    const compact = matchMedia("(max-width: 1150px), (pointer: coarse)");
+    const native =
+      CSS.supports("animation-timeline: scroll(root block)") &&
+      CSS.supports("animation-range: 0px 100px");
+    const clamp = (n: number) => Math.max(0, Math.min(1, n));
     let height = 0,
       extra = 0,
       frame = 0,
       lastProgress = -1;
-    const draw = () => {
+    let passing = false;
+
+    function draw() {
       frame = 0;
-      const progress =
-        reduce.matches || !height ? 1 : clamp((scrollY - extra) / height);
-      if (progress === lastProgress) return;
+      const progress = !height ? 0 : clamp((scrollY - extra) / height);
+      if (lastProgress === progress) return;
       lastProgress = progress;
-      el.classList.toggle("passing", progress > 0.16 && !reduce.matches);
-      const expand = reduce.matches ? 0 : clamp(progress * 2.1);
-      const zoom = reduce.matches ? 0 : clamp(progress * 1.45);
-      el.style.setProperty("--open", String(expand));
-      el.style.setProperty("--zoom", String(zoom));
+      // Pause the interactive scene as soon as the reader moves past it.
+      const leaving = progress > 0.055;
+      if (passing !== leaving) {
+        passing = leaving;
+        read(leaving);
+        el.classList.toggle("passing", leaving);
+      }
+      if (reduce.matches) return;
+      if (compact.matches) {
+        // On supported engines the compositor runs both the zoom and the fade.
+        if (!native)
+          el.style.setProperty("--open", String(clamp(progress / 0.46)));
+        return;
+      }
+      el.style.setProperty("--open", String(clamp(progress * 2.1)));
+      el.style.setProperty("--zoom", String(clamp(progress * 1.45)));
       iris.style.clipPath =
         progress >= 1
           ? "none"
           : progress < 0.32
             ? "circle(0px at 50% 50%)"
-            : "circle(" +
-              Math.pow((progress - 0.32) / 0.68, 1.4) *
-                Math.hypot(innerWidth, innerHeight) *
-                0.68 +
-              "px at 50% " +
-              (innerHeight * 1.5 - (1 - progress) * height) +
-              "px)";
+            : `circle(${Math.pow((progress - 0.32) / 0.68, 1.4) * Math.hypot(innerWidth, innerHeight) * 0.68}px at 50% ${innerHeight * 1.5 - (1 - progress) * height}px)`;
       iris.style.pointerEvents = progress < 0.38 ? "none" : "auto";
-    };
+    }
     function scroll() {
-      if (lastProgress === 1 && scrollY >= height + extra) return;
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (!height || frame || (lastProgress === 1 && scrollY >= height + extra))
+        return;
+      if (
+        compact.matches &&
+        native &&
+        passing === scrollY > extra + 0.055 * height
+      )
+        return;
+      frame = requestAnimationFrame(draw);
     }
     function resize() {
+      cancelAnimationFrame(frame);
       lastProgress = -1;
-      height = el.offsetHeight - cover.offsetHeight;
-      extra = Math.max(0, cover.offsetHeight - innerHeight);
+      // Measure the stable small viewport spacer, not the expanding browser chrome.
+      const hero = cover.offsetHeight;
+      height = el.offsetHeight - hero;
+      extra = Math.max(
+        0,
+        hero - (compact.matches && height ? height : innerHeight),
+      );
+      const panel = cover.querySelector<HTMLElement>(".exhibit")!;
+      const scale =
+        innerWidth <= 800
+          ? Math.max(1.35, (height + 10) / panel.offsetHeight)
+          : 2.02;
+      el.style.setProperty("--fill", String(scale));
       el.style.setProperty("--offset", -extra + "px");
+      el.style.setProperty("--start", extra + "px");
+      el.style.setProperty("--finish", extra + 0.46 * height + "px");
+      el.style.setProperty("--fade", extra + 0.21 * height + "px");
+      el.style.removeProperty("--open");
+      el.style.removeProperty("--zoom");
+      iris.style.removeProperty("clip-path");
+      iris.style.removeProperty("pointer-events");
       draw();
     }
     const point = (e: PointerEvent) => {
-      if (
-        e.pointerType !== "mouse" ||
-        reduce.matches ||
-        scrollY > extra + height
-      )
-        return;
+      if (e.pointerType !== "mouse" || reduce.matches || passing) return;
       el.style.setProperty("--mx", (e.clientX / innerWidth - 0.5) * 32 + "px");
       el.style.setProperty("--my", (e.clientY / innerHeight - 0.5) * 25 + "px");
     };
@@ -243,20 +275,20 @@ function usePassage() {
     const ro = new ResizeObserver(resize);
     ro.observe(cover);
     ro.observe(el);
-    window.addEventListener("pointermove", point);
+    window.addEventListener("pointermove", point, { passive: true });
     window.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("resize", resize);
+    compact.addEventListener("change", resize);
     reduce.addEventListener("change", resize);
     return () => {
       ro.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", point);
       window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", resize);
+      compact.removeEventListener("change", resize);
       reduce.removeEventListener("change", resize);
     };
   }, []);
-  return ref;
+  return { ref, reading };
 }
 export function Cover({
   choice,
@@ -269,21 +301,9 @@ export function Cover({
   const [paused, set] = useState(false);
   const reduced = useReduced();
   const [visibleRef, inView] = useVisible<HTMLElement>(0.32);
-  const passage = usePassage();
+  const { ref: passage, reading } = usePassage();
 
   const [label, line, second, body] = scenes[choice];
-  const [reading, read] = useState(false);
-  useEffect(() => {
-    const sync = () =>
-      read(
-        scrollY >
-          Math.max(0, (visibleRef.current?.offsetHeight ?? 0) - innerHeight) +
-            50,
-      );
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
-  }, []);
   return (
     <div ref={passage} className="passage">
       <section className="coverStory" id="about" ref={visibleRef}>

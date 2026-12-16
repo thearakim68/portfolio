@@ -70,6 +70,7 @@ export function Inspection({
     let frame = 0;
     if (
       Math.abs(initial - angle) < 10 ||
+      matchMedia("(pointer: coarse)").matches ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       render(angle);
@@ -103,8 +104,9 @@ export function Inspection({
         onPointerMove={(e) => {
           if (!drag.current || !e.currentTarget.hasPointerCapture(e.pointerId))
             return;
-          const delta =
-            (e.clientX - drag.current.x) / e.currentTarget.clientWidth;
+          const dx = e.clientX - drag.current.x;
+          if (e.pointerType === "touch" && Math.abs(dx) < 9) return;
+          const delta = dx / e.currentTarget.clientWidth;
           change(
             Math.max(
               0,

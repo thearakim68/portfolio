@@ -50,13 +50,25 @@ export function pages(html: string) {
           author: person,
         }
       : { "@type": "ProfilePage", mainEntity: person };
+    const image = host + "kim-theara-social.jpg";
+    const alt =
+      "Kim Theara — computer vision and machine learning. A metal part in the portfolio’s interactive scratch inspection.";
     const tags = `<title>${escape(title)}</title>
  <meta name="description" content="${escape(s.intro)}">
  <meta property="og:title" content="${escape(title)}">
  <meta property="og:description" content="${escape(s.intro)}">
  <meta property="og:type" content="${path ? "article" : "profile"}">
  <meta property="og:url" content="${url}">
- <meta property="og:image" content="${host}preview.jpg">
+ <meta property="og:site_name" content="Kim Theara">
+ <meta property="og:image" content="${image}">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:type" content="image/jpeg">
+ <meta property="og:image:alt" content="${alt}">
+ <meta name="twitter:title" content="${escape(title)}">
+ <meta name="twitter:description" content="${escape(s.intro)}">
+ <meta name="twitter:image" content="${image}">
+ <meta name="twitter:image:alt" content="${alt}">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="canonical" href="${url}">
  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", url, ...json }).replaceAll("<", "\\u003c")}</script>`;

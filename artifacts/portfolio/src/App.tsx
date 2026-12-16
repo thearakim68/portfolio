@@ -160,17 +160,29 @@ function Header() {
   useEffect(() => {
     const stops = contents.map(([id]) => document.getElementById(id)!);
     let frame = 0;
+    let isDocked = false;
+    let section = "";
     function locate() {
       frame = 0;
-      dock((prev) => scrollY > (prev ? 4 : 18));
-      if (scrollY > 18) set(false);
-      const atEnd =
-        window.scrollY + innerHeight >=
-        document.documentElement.scrollHeight - 3;
-      const current = stops
-        .filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.32)
-        .pop();
-      mark(atEnd ? "contact" : (current?.id ?? ""));
+      const y = window.scrollY;
+      const nextDocked = y > (isDocked ? 4 : 18);
+      if (nextDocked !== isDocked) {
+        isDocked = nextDocked;
+        dock(nextDocked);
+        if (nextDocked) set(false);
+      }
+      let next = "";
+      if (y + innerHeight >= document.documentElement.scrollHeight - 3)
+        next = "contact";
+      else
+        for (const el of stops) {
+          if (el.getBoundingClientRect().top > innerHeight * 0.32) break;
+          next = el.id;
+        }
+      if (next !== section) {
+        section = next;
+        mark(next);
+      }
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(locate);
@@ -701,6 +713,34 @@ function WordTexture() {
     </svg>
   );
 }
+// Use the same New Year boundary for everyone, including visitors overseas.
+const newYear = Date.parse("2027-01-01T00:00:00+09:00");
+function Copyright() {
+  const [left, setLeft] = useState<number | null>(null);
+  const [ref, visible] = useVisible<HTMLSpanElement>(0);
+  useEffect(() => {
+    let timer: number;
+    const tick = () => {
+      const ms = newYear - Date.now();
+      setLeft(Math.max(0, Math.ceil(ms / 1000)));
+      if (ms > 0 && visible) timer = window.setTimeout(tick, (ms % 1000) + 10);
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, [visible]);
+  const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
+  return (
+    <span ref={ref} className="copyright">
+      © {left === 0 ? "2027 " : ""}Kim Theara
+      {left !== null && left > 0 && (
+        <small title="Midnight on January 1 in Seoul" role="timer">
+          2027 in {Math.floor(left / 86400)}d {two((left / 3600) % 24)}h{" "}
+          {two((left / 60) % 60)}m {two(left % 60)}s
+        </small>
+      )}
+    </span>
+  );
+}
 function End() {
   const [status, set] = useState("");
   return (
@@ -730,7 +770,7 @@ function End() {
           </Key>
         </div>
         <div className="colophon">
-          <span>© {new Date().getFullYear()} Kim Theara</span>
+          <Copyright />
           <Link href={linkedIn}>
             LinkedIn <ArrowUpRight size={15} />
           </Link>

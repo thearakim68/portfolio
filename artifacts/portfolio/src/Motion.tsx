@@ -88,8 +88,8 @@ export function Counter({ value }: { value: number }) {
     const t0 = performance.now();
     let frame = 0;
     function draw(now: number) {
-      const p = Math.min(1, Math.max(0, (now - t0) / 1050));
-      set(Math.round(value * (1 - (1 - p) ** 3)));
+      const p = Math.min(1, Math.max(0, (now - t0) / 1900));
+      set(Math.round(value * p * (2 - p)));
       if (p < 1) frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);
@@ -140,8 +140,11 @@ export function ReaderMap({ items }: { items: string[][] }) {
   useEffect(() => {
     const el = ref.current!;
     const blocks = items.map(([id]) => document.getElementById(id)!);
+    const indicator = el.querySelector("b")!;
+    let ratio = 0;
     const size = () => {
       const h = document.documentElement.scrollHeight;
+      ratio = el.clientHeight / h;
       blocks.forEach((b, i) => {
         const top = i === 0 ? 0 : b.getBoundingClientRect().top + scrollY;
         const next = blocks[i + 1]?.getBoundingClientRect().top + scrollY;
@@ -152,11 +155,9 @@ export function ReaderMap({ items }: { items: string[][] }) {
       el.style.setProperty("--window", (100 * innerHeight) / h + "%");
     };
     const scan = () => {
-      if (innerWidth <= 900) return;
-      el.style.setProperty(
-        "--line",
-        (100 * scrollY) / document.documentElement.scrollHeight + "%",
-      );
+      if (!ratio) return;
+      indicator.style.transform =
+        "translateY(" + Math.max(0, scrollY * ratio) + "px)";
     };
     const update = () => {
       size();

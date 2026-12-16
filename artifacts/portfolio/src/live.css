@@ -42,14 +42,14 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  animation: liftCurtain 0.52s 0.92s var(--spring) both;
+  animation: liftCurtain 0.43s 1.2s var(--spring) both;
 }
 .boot:after {
   content: counter(load) "%";
   counter-reset: load var(--percent);
   font: 600 18px Space;
   color: #ff8252;
-  animation: percent 0.9s ease-in-out both;
+  animation: percent 1.2s ease-in-out both;
 }
 @keyframes percent {
   to {
@@ -65,8 +65,9 @@
     visibility: hidden;
   }
 }
-body:has(:target, .study) .boot {
-  display: none;
+/* Let the initial animation finish offscreen so it never replays on return. */
+body:has(:target, .study, .folioHead.docked) .boot {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .awaiting:is(.arrived),
@@ -113,7 +114,7 @@ body:has(:target, .study) .boot {
   white-space: pre;
 }
 .greeting span {
-  animation: marquee 92s 2.6s linear infinite;
+  animation: marquee 68s 2.6s linear infinite;
   padding-inline: 5px;
 }
 @keyframes marquee {
@@ -199,7 +200,7 @@ body:has(:target, .study) .boot {
 }
 .readerMap b {
   position: absolute;
-  inset: var(--line) 0 auto;
+  inset: 0 0 auto;
   height: var(--window);
   background: #f5f2e840;
   border-left: 2px solid #faf6ee;
@@ -250,6 +251,8 @@ body:has(:target, .study) .boot {
 .coverStory {
   position: sticky;
   top: var(--offset);
+  overflow: hidden;
+  overflow: clip;
   height: max(630px, 100svh);
   grid-template-columns: 1fr 1fr;
   border: 0;
@@ -264,8 +267,8 @@ body:has(:target, .study) .boot {
 .exhibit {
   position: absolute;
   inset: 0 0 0 auto;
-  width: calc(50% + 50% * var(--open));
-  overflow: hidden;
+  width: 50%;
+  overflow: visible;
   background: #1e1e1d;
 }
 .frameArt,
@@ -274,6 +277,8 @@ body:has(:target, .study) .boot {
   height: 100%;
 }
 .frameArt {
+  transform-origin: right center;
+  transform: scale(calc(1 + var(--open)));
   animation: artIn 0.8s var(--spring);
 }
 .passing :is(.sceneStrip, .instrument, .openingText, .scope) {
@@ -319,7 +324,7 @@ body:has(:target, .study) .boot {
 .sceneArt {
   translate: var(--mx, 0) var(--my, 0);
   transition: translate 0.75s var(--spring);
-  transform: scale(calc(1 + var(--zoom) * 2.8));
+  transform: scale(calc(1 + var(--zoom) * 0.92));
   transform-origin: 50% 46%;
 }
 .scope span,
@@ -382,7 +387,7 @@ body:has(:target, .study) .boot {
   align-items: center;
   height: 40px;
   width: 32px;
-  background: linear-gradient(#74736e, #74736e) center/100% 2px no-repeat;
+  background: linear-gradient(#93918a, #93918a) center/100% 2px no-repeat;
 }
 .sceneStrip i {
   height: 2px;
@@ -736,7 +741,8 @@ body:has(:target, .study) .boot {
 @media (max-width: 800px) {
   .coverStory {
     height: auto;
-    display: block;
+    display: flex;
+    flex-direction: column;
   }
   .openingText {
     padding-top: 120px;
@@ -749,14 +755,14 @@ body:has(:target, .study) .boot {
     position: relative;
     inset: auto;
     width: 100%;
-    height: clamp(465px, 115vw, 695px);
+    flex: 1 0 auto;
     overflow: visible;
   }
   .frameArt {
     overflow: hidden;
     position: absolute;
     bottom: 0;
-    height: calc(100% + 110svh * var(--open));
+    height: 100%;
   }
   .frameArt .scope {
     width: min(108%, 740px);
@@ -910,5 +916,61 @@ body:has(:target, .study) .boot {
 @media (max-width: 360px) {
   .readerMap {
     width: 41px;
+  }
+}
+/* On smaller devices the next page slides over the image. No expanding
+   layout box or animated clip on a multi-screen section. */
+@media (max-width: 1150px), (pointer: coarse) {
+  .iris {
+    margin-top: 0;
+    padding-top: 0;
+    clip-path: none;
+  }
+  .frameArt {
+    animation: none;
+    transform: scale(calc(1 + (var(--fill, 2) - 1) * var(--open)));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .passage::after {
+      height: 100svh;
+    }
+    .iris {
+      margin-top: -59svh;
+    }
+    @supports (animation-timeline: scroll(root block)) and
+      (animation-range: 0px 100px) {
+      .passage .frameArt {
+        animation: magnify linear both;
+        animation-timeline: scroll(root block);
+        animation-range: var(--start, 0px) var(--finish, 46svh);
+      }
+      .passage
+        :is(.openingText, .scope span, .scope > svg, .sceneStrip, .instrument) {
+        animation: fadeControls linear both;
+        animation-timeline: scroll(root block);
+        animation-range: var(--start, 0px) var(--fade, 21svh);
+      }
+    }
+  }
+  @keyframes magnify {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(var(--fill, 2));
+    }
+  }
+  @keyframes fadeControls {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .frameArt {
+    transform-origin: center bottom;
   }
 }
